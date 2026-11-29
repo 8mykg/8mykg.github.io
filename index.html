@@ -972,154 +972,417 @@
       color: var(--text-secondary);
     }
 
-    /* Equalizer / Music Card */
-    .music-card {
+    /* Interactive Mini Terminal Card */
+    .terminal-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: pointer;
+      gap: 1rem;
     }
 
-    .eq-stage {
+    .term-head {
       display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 68px;
-      margin: 1.2rem 0 1.4rem;
-    }
-
-    .eq-bar {
-      flex: 1;
-      border-radius: 999px;
-      background: var(--text);
-      height: 18%;
-      opacity: 0.32;
-      animation: eq-idle 1.8s ease-in-out infinite alternate;
-      transition: opacity 0.3s ease;
-    }
-
-    .music-card:hover .eq-bar,
-    .music-card.is-playing .eq-bar {
-      opacity: 0.95;
-      animation-name: eq-bounce;
-      animation-duration: 0.65s;
-    }
-
-    .eq-bar:nth-child(2) {
-      animation-delay: 0.12s;
-    }
-
-    .eq-bar:nth-child(3) {
-      animation-delay: 0.28s;
-    }
-
-    .eq-bar:nth-child(4) {
-      animation-delay: 0.08s;
-    }
-
-    .eq-bar:nth-child(5) {
-      animation-delay: 0.34s;
-    }
-
-    .eq-bar:nth-child(6) {
-      animation-delay: 0.18s;
-    }
-
-    .eq-bar:nth-child(7) {
-      animation-delay: 0.42s;
-    }
-
-    .eq-bar:nth-child(8) {
-      animation-delay: 0.22s;
-    }
-
-    .eq-bar:nth-child(9) {
-      animation-delay: 0.05s;
-    }
-
-    .eq-bar:nth-child(10) {
-      animation-delay: 0.3s;
-    }
-
-    @keyframes eq-idle {
-      from {
-        height: 14%;
-      }
-
-      to {
-        height: 42%;
-      }
-    }
-
-    @keyframes eq-bounce {
-      0% {
-        height: 18%;
-      }
-
-      50% {
-        height: 96%;
-      }
-
-      100% {
-        height: 34%;
-      }
-    }
-
-    .card-title-lg {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
-    }
-
-    .card-desc {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .sound-state {
-      margin-top: 1rem;
-      display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .term-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .term-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+    }
+
+    .term-dots span:first-child {
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .term-title {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.08em;
       color: var(--text-muted);
     }
 
-    .music-card.is-playing .sound-state {
-      color: var(--text);
+    .term-body {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      min-height: 175px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-right: 0.35rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
     }
 
-    /* Game Card */
-    .game-visual {
+    .term-line {
+      word-break: break-word;
+    }
+
+    .term-line.is-cmd {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .term-line.is-out {
+      color: var(--text-secondary);
+      padding-left: 0.85rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .term-line a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .term-form {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.2s ease;
+    }
+
+    .term-form:focus-within {
+      border-color: var(--text);
+    }
+
+    .term-prompt {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .term-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .term-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .term-chip {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.24rem 0.58rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .term-chip:hover {
+      background: var(--inv-bg);
+      color: var(--inv-text);
+      border-color: var(--inv-bg);
+    }
+
+    /* Architecture Pipeline & GitHub Telemetry Card */
+    .arch-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+    }
+
+    .pipeline-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .pipe-node {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.2rem;
+      gap: 0.75rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      transition: border-color 0.25s ease, transform 0.3s var(--ease-out-expo);
     }
 
-    .pixel-dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 14px);
-      grid-template-rows: repeat(3, 14px);
-      gap: 3px;
+    .pipe-node:hover {
+      border-color: var(--border-strong);
+      transform: translateX(4px);
     }
 
-    .pixel-dpad span {
-      border-radius: 3px;
-      background: transparent;
+    .pipe-node-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
     }
 
-    .pixel-dpad span.on {
+    .pipe-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
       background: var(--text);
-      opacity: 0.85;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 0 10px var(--border-strong);
     }
 
-    .bento-card:hover .pixel-dpad span.on {
+    .pipe-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pipe-role {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .pipe-connector {
+      height: 14px;
+      margin-left: 1.15rem;
+      border-left: 1px dashed var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pipe-connector::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: -1.5px;
+      width: 2px;
+      height: 6px;
+      background: var(--text);
+      animation: pipe-flow 1.8s linear infinite;
+    }
+
+    @keyframes pipe-flow {
+      from { transform: translateY(0); opacity: 0; }
+      40% { opacity: 1; }
+      to { transform: translateY(20px); opacity: 0; }
+    }
+
+    .gh-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .gh-stat {
+      padding: 0.65rem 0.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .gh-stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .gh-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Topbar Command Palette Trigger */
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 32px;
+      padding: 0 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cmd-trigger:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    /* Command Palette Modal (⌘K) */
+    .cmd-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: grid;
+      place-items: start center;
+      padding: min(16vh, 130px) 1rem 1rem;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    [data-theme="light"] .cmd-modal {
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .cmd-modal.is-open {
       opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cmd-panel {
+      width: min(560px, 100%);
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s var(--ease-out-expo);
+    }
+
+    .cmd-modal.is-open .cmd-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .cmd-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cmd-search-icon {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .cmd-search {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+    }
+
+    .cmd-search::placeholder {
+      color: var(--text-muted);
+    }
+
+    .cmd-list {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0.9rem;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cmd-item:hover,
+    .cmd-item.is-active {
+      background: var(--inv-bg);
+      color: var(--inv-text);
+    }
+
+    .cmd-item-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .cmd-item:hover .cmd-item-sub,
+    .cmd-item.is-active .cmd-item-sub {
+      color: var(--inv-text);
+      opacity: 0.72;
+    }
+
+    .cmd-empty {
+      padding: 1.6rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .cmd-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.1rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
     }
 
     /* GitHub Works Grid */
@@ -1442,14 +1705,73 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Live Storm Telemetry HUD */
+    .storm-hud {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem 0.55rem 0.95rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      z-index: 1400;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo), border-color 0.2s ease;
+    }
+
+    .storm-hud.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .storm-hud.is-hot {
+      border-color: #ef4444;
+    }
+
+    .storm-hud-stop {
+      border: 1px solid var(--border-strong);
+      background: var(--inv-bg);
+      color: var(--inv-text);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.24rem 0.55rem;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+    }
+
+    .storm-hud-stop:hover {
+      opacity: 0.85;
+    }
+
     /* Easter Egg Burst Canvas */
-    #burst-canvas {
+    #burst-canvas,
+    #webgl-storm-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 1200;
+    }
+
+    #webgl-storm-canvas {
+      z-index: 1201;
     }
 
     @keyframes storm-shake {
@@ -1781,6 +2103,7 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
   <canvas id="burst-canvas" aria-hidden="true"></canvas>
+  <canvas id="webgl-storm-canvas" aria-hidden="true"></canvas>
 
   <!-- Floating Navigation & Theme Dock -->
   <header class="topbar" id="topbar">
@@ -1791,12 +2114,13 @@
 
     <nav class="topbar-nav" aria-label="セクション移動">
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
+      <a href="#skills">Stack</a>
       <a href="#works">Works</a>
       <a href="#connect">Connect</a>
     </nav>
 
     <div class="theme-dock">
+      <button id="cmd-trigger" class="cmd-trigger" type="button" title="コマンドパレットを開く (⌘K / Ctrl+K)" aria-label="コマンドパレットを開く">⌘K</button>
       <label class="auto-pill" title="OSのテーマに自動追従するか切り替え">
         <span id="auto-switch-text">AUTO</span>
         <input type="checkbox" id="auto-theme-switch" class="auto-switch" aria-label="システムに応じて自動で切り替える">
@@ -1860,8 +2184,8 @@
         <span>VERCEL</span><span class="marquee-sep">✦</span>
         <span>SUPABASE</span><span class="marquee-sep">✦</span>
         <span>VIBES CODING</span><span class="marquee-sep">✦</span>
-        <span>GAME</span><span class="marquee-sep">✦</span>
-        <span>MUSIC</span><span class="marquee-sep">✦</span>
+        <span>ORIGO</span><span class="marquee-sep">✦</span>
+        <span>PURE CODE</span><span class="marquee-sep">✦</span>
         <span>勢いとノリ</span><span class="marquee-sep">✦</span>
       </div>
       <div class="marquee-group">
@@ -1871,8 +2195,8 @@
         <span>VERCEL</span><span class="marquee-sep">✦</span>
         <span>SUPABASE</span><span class="marquee-sep">✦</span>
         <span>VIBES CODING</span><span class="marquee-sep">✦</span>
-        <span>GAME</span><span class="marquee-sep">✦</span>
-        <span>MUSIC</span><span class="marquee-sep">✦</span>
+        <span>ORIGO</span><span class="marquee-sep">✦</span>
+        <span>PURE CODE</span><span class="marquee-sep">✦</span>
         <span>勢いとノリ</span><span class="marquee-sep">✦</span>
       </div>
     </div>
@@ -1936,11 +2260,11 @@
       </div>
     </section>
 
-    <!-- 02 / SKILLS & INTERESTS -->
+    <!-- 02 / TECH STACK & TERMINAL -->
     <section id="skills">
       <div class="section-head" data-reveal>
-        <h2 class="section-title">Skills &amp; Interests</h2>
-        <span class="section-index">02 / STACK &amp; VIBES</span>
+        <h2 class="section-title">Tech Stack</h2>
+        <span class="section-index">02 / PURE CODE IDENTITY</span>
       </div>
 
       <div class="bento-grid">
@@ -1958,46 +2282,92 @@
           <p class="skill-note" id="skill-note">→ 真っ黒も真っ白も自由自在。CSSアニメーションで遊ぶのが楽しい。</p>
         </article>
 
-        <article class="bento-card span-6" data-reveal style="--delay: 1">
-          <div class="game-visual">
-            <div class="card-kicker" style="margin-bottom:0">02.B — INTEREST</div>
-            <div class="pixel-dpad" aria-hidden="true">
-              <span></span><span class="on"></span><span></span>
-              <span class="on"></span><span class="on"></span><span class="on"></span>
-              <span></span><span class="on"></span><span></span>
+        <!-- 02.B Interactive Mini Terminal -->
+        <article class="bento-card span-7 terminal-card" data-reveal style="--delay: 1">
+          <div>
+            <div class="term-head">
+              <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="term-title">tumayouzi@web ~ % zsh</span>
+            </div>
+            <div class="term-body" id="term-body" aria-live="polite">
+              <div class="term-line is-cmd">$ whoami</div>
+              <div class="term-line is-out">tumayouzi_Dev — コード開発以外、自分のアイデンティティではない。</div>
+              <div class="term-line is-cmd">$ cat deploy.json</div>
+              <div class="term-line is-out">{ "host": "Vercel", "repo": "GitHub", "db": "Supabase", "flagship": "Origo" }</div>
             </div>
           </div>
-          <h3 class="card-title-lg">ゲーム</h3>
-          <p class="card-desc">
-            遊びのアイデアやUIの手触りのヒントはだいたいゲームから。ドット絵アイコンのルーツもここ。
-          </p>
+
+          <div style="display:flex;flex-direction:column;gap:0.65rem;">
+            <div class="term-chips" aria-label="クイックコマンド">
+              <button type="button" class="term-chip" data-cmd="help">help</button>
+              <button type="button" class="term-chip" data-cmd="origo">origo</button>
+              <button type="button" class="term-chip" data-cmd="links">links</button>
+              <button type="button" class="term-chip" data-cmd="theme">theme</button>
+              <button type="button" class="term-chip" data-cmd="storm 300">storm 300</button>
+              <button type="button" class="term-chip" data-cmd="clear">clear</button>
+            </div>
+            <form class="term-form" id="term-form" autocomplete="off">
+              <span class="term-prompt" aria-hidden="true">$</span>
+              <input type="text" class="term-input" id="term-input" placeholder="コマンドを入力 (例: help, storm 500, origo)..."
+                aria-label="ターミナルコマンド入力">
+            </form>
+          </div>
         </article>
 
-        <article class="bento-card span-6 music-card" id="music-card" data-reveal style="--delay: 2" role="button"
-          tabindex="0" aria-pressed="false">
+        <!-- 02.C Architecture Pipeline & GitHub Telemetry -->
+        <aside class="bento-card span-5 arch-card" data-reveal style="--delay: 2">
           <div>
-            <div class="card-kicker">02.C — INTEREST (CLICK FOR AMBIENT)</div>
-            <div class="eq-stage" aria-hidden="true">
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
+            <div class="card-kicker">02.C — SHIPPING PIPELINE</div>
+            <div class="pipeline-flow">
+              <div class="pipe-node">
+                <div class="pipe-node-left">
+                  <span class="pipe-dot" aria-hidden="true"></span>
+                  <span class="pipe-name">Code</span>
+                </div>
+                <span class="pipe-role">HTML / CSS / JS</span>
+              </div>
+              <div class="pipe-connector" aria-hidden="true"></div>
+              <div class="pipe-node">
+                <div class="pipe-node-left">
+                  <span class="pipe-dot" aria-hidden="true"></span>
+                  <span class="pipe-name">GitHub</span>
+                </div>
+                <span class="pipe-role">@8mykg · Push</span>
+              </div>
+              <div class="pipe-connector" aria-hidden="true"></div>
+              <div class="pipe-node">
+                <div class="pipe-node-left">
+                  <span class="pipe-dot" aria-hidden="true"></span>
+                  <span class="pipe-name">Vercel</span>
+                </div>
+                <span class="pipe-role">Edge Deploy</span>
+              </div>
+              <div class="pipe-connector" aria-hidden="true"></div>
+              <div class="pipe-node">
+                <div class="pipe-node-left">
+                  <span class="pipe-dot" aria-hidden="true"></span>
+                  <span class="pipe-name">Supabase</span>
+                </div>
+                <span class="pipe-role">DB / Auth / Realtime</span>
+              </div>
             </div>
           </div>
-          <div>
-            <h3 class="card-title-lg">音楽鑑賞</h3>
-            <p class="card-desc">
-              コードを書くときもぼーっとするときも音は必須。クリックすると静かな環境音が鳴ります。
-            </p>
-            <div class="sound-state" id="sound-state">● SYNTH: OFF</div>
+
+          <div class="gh-stats-strip" aria-label="GitHub 統計">
+            <div class="gh-stat">
+              <div class="gh-stat-num" id="stat-repos">--</div>
+              <div class="gh-stat-label">REPOS</div>
+            </div>
+            <div class="gh-stat">
+              <div class="gh-stat-num" id="stat-stars">--</div>
+              <div class="gh-stat-label">STARS</div>
+            </div>
+            <div class="gh-stat">
+              <div class="gh-stat-num" id="stat-followers">--</div>
+              <div class="gh-stat-label">FOLLOWERS</div>
+            </div>
           </div>
-        </article>
+        </aside>
       </div>
     </section>
 
@@ -2179,7 +2549,7 @@
       <div class="footer-wordmark" data-reveal>TUMAYOUZI</div>
       <div class="footer-bottom">
         <span>&copy; Copyright 2026 tumayouzi_Dev. All rights reserved.</span>
-        <span class="kbd-hint">Press <kbd>D</kbd> to invert reality</span>
+        <span class="kbd-hint"><kbd>D</kbd> invert · <kbd>⌘K</kbd> commands</span>
         <div class="footer-actions">
           <button type="button" class="replay-boot-btn" id="replay-boot-btn">REPLAY BOOT ↻</button>
           <a href="#top" class="back-top">BACK TO TOP ↑</a>
@@ -2188,7 +2558,27 @@
     </div>
   </footer>
 
+  <!-- Command Palette (⌘K / Ctrl+K) -->
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="コマンドパレット">
+    <div class="cmd-panel">
+      <div class="cmd-search-wrap">
+        <span class="cmd-search-icon" aria-hidden="true">&gt;_</span>
+        <input type="text" class="cmd-search" id="cmd-search" placeholder="コマンド・セクション・SNSを検索..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+      <div class="cmd-foot">
+        <span>↑↓ SELECT · ↵ RUN</span>
+        <span>TUMAYOUZI_DEV PALETTE</span>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="storm-hud" id="storm-hud" aria-live="off">
+    <span id="storm-hud-text"></span>
+    <button type="button" class="storm-hud-stop" id="storm-hud-stop">STOP [ESC]</button>
+  </div>
 
   <script>
     (() => {
@@ -2752,30 +3142,476 @@
       }
 
       /* ==================================================
-         9. EASTER EGG — TOOTHPICK AVATAR CANNON
+         9. EASTER EGG — TOOTHPICK AVATAR CANNON & STORM ENGINE
       ================================================== */
       const avatarBtn = document.getElementById('avatar-btn');
       const avatarHint = document.getElementById('avatar-hint');
       const burstCanvas = document.getElementById('burst-canvas');
       const burstCtx = burstCanvas.getContext('2d');
+      const glCanvas = document.getElementById('webgl-storm-canvas');
+      const stormHud = document.getElementById('storm-hud');
+      const stormHudText = document.getElementById('storm-hud-text');
+      const stormHudStop = document.getElementById('storm-hud-stop');
       const toothpickImg = new Image();
+      let toothpickSprite = toothpickImg;
+      toothpickImg.onload = () => {
+        // Pre-render 64x64 crisp pixel sprite for ultra-fast GPU blitting at 2,000+ particles
+        const off = document.createElement('canvas');
+        off.width = 64;
+        off.height = 64;
+        const octx = off.getContext('2d');
+        octx.imageSmoothingEnabled = false;
+        octx.drawImage(toothpickImg, 0, 0, 64, 64);
+        toothpickSprite = off;
+      };
       toothpickImg.src = 'makebead-256x256.png';
 
       let avatarClicks = 0;
       const particles = [];
       let burstRunning = false;
+      let activeMaxParticles = 600;
+      let stormTimers = [];
+      let hudLastTime = performance.now();
+      let hudFrames = 0;
+      let hudFps = 60;
+
+      // Global cursor position for interactive WebGL2 toothpick vortex repulsion
+      const vortexMouse = { x: -9999, y: -9999, active: false };
+      window.addEventListener('pointermove', (e) => {
+        vortexMouse.x = e.clientX;
+        vortexMouse.y = e.clientY;
+        vortexMouse.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => {
+        vortexMouse.active = false;
+      });
+
+      /* --------------------------------------------------
+         WebGL2 Instanced GPU Toothpick Engine (up to 300,000!)
+         Uses exact 32x32 pixel map of makebead-256x256.png
+         so it works with ZERO CORS taint even on file://
+      -------------------------------------------------- */
+      const GL_MAX = 300000;
+      const TOOTHPICK_PIXEL_ROWS = [
+        '.........................411....',
+        '.......................11132....',
+        '.....................14122......',
+        '...................11123........',
+        '.................11122..........',
+        '...............11122............',
+        '.............11122..............',
+        '...........11122................',
+        '.........11122..................',
+        '.......11122....................',
+        '.....11122......................',
+        '....1112........................',
+        '...1122.........................',
+        '...22...........................'
+      ];
+
+      let glState = null;
+      let glCount = 0;
+      let glRunning = false;
+      let glLoopRecycle = false;
+      let glBenchActive = false;
+      let glBenchTimer = null;
+      let glBenchLowFpsStreak = 0;
+      let glBenchPeak = 0;
+      let glBenchLastFps = 60;
+      let glHudLast = performance.now();
+      let glHudFrames = 0;
+      let glHudFps = 60;
+
+      const initWebGL2Engine = () => {
+        if (glState) return glState;
+        if (!glCanvas) return null;
+        const gl = glCanvas.getContext('webgl2', {
+          alpha: true,
+          antialias: false,
+          depth: false,
+          powerPreference: 'high-performance'
+        });
+        if (!gl) return null;
+
+        const vsSrc = `#version 300 es
+          precision highp float;
+          layout(location = 0) in vec2 a_quad;
+          layout(location = 1) in vec4 a_inst; // x, y, rot, size
+          uniform vec2 u_res;
+          out vec2 v_uv;
+          void main() {
+            float c = cos(a_inst.z);
+            float s = sin(a_inst.z);
+            vec2 p = a_quad * a_inst.w;
+            vec2 rp = vec2(p.x * c - p.y * s, p.x * s + p.y * c) + a_inst.xy;
+            vec2 ndc = (rp / u_res) * 2.0 - 1.0;
+            gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+            v_uv = a_quad + 0.5;
+          }
+        `;
+        const fsSrc = `#version 300 es
+          precision mediump float;
+          in vec2 v_uv;
+          uniform sampler2D u_tex;
+          out vec4 outColor;
+          void main() {
+            vec4 col = texture(u_tex, v_uv);
+            if (col.a < 0.1) discard;
+            outColor = col;
+          }
+        `;
+
+        const compile = (type, src) => {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            gl.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        };
+        const vs = compile(gl.VERTEX_SHADER, vsSrc);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return null;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+
+        const quadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+          -0.5, -0.5, 0.5, -0.5, -0.5, 0.5,
+          -0.5, 0.5, 0.5, -0.5, 0.5, 0.5
+        ]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+        const instBuf = gl.createBuffer();
+        const instData = new Float32Array(GL_MAX * 4);
+        gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, instData.byteLength, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(1);
+        gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+        gl.vertexAttribDivisor(1, 1);
+
+        // Build exact 32x32 RGBA pixel-art toothpick texture
+        const texData = new Uint8Array(32 * 32 * 4);
+        const palette = {
+          '1': [255, 222, 133, 255],
+          '2': [247, 223, 156, 255],
+          '3': [255, 200, 100, 255],
+          '4': [255, 188, 86, 255]
+        };
+        for (let r = 0; r < TOOTHPICK_PIXEL_ROWS.length; r++) {
+          const rowStr = TOOTHPICK_PIXEL_ROWS[r];
+          const y = r + 8;
+          for (let x = 0; x < 32; x++) {
+            const rgba = palette[rowStr[x]];
+            if (rgba) {
+              const idx = (y * 32 + x) * 4;
+              texData[idx] = rgba[0];
+              texData[idx + 1] = rgba[1];
+              texData[idx + 2] = rgba[2];
+              texData[idx + 3] = rgba[3];
+            }
+          }
+        }
+
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 32, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, texData);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+        glState = {
+          gl, prog, vao, instBuf, instData,
+          uRes: gl.getUniformLocation(prog, 'u_res'),
+          x: new Float32Array(GL_MAX),
+          y: new Float32Array(GL_MAX),
+          vx: new Float32Array(GL_MAX),
+          vy: new Float32Array(GL_MAX),
+          rot: new Float32Array(GL_MAX),
+          vrot: new Float32Array(GL_MAX),
+          size: new Float32Array(GL_MAX),
+          grav: new Float32Array(GL_MAX),
+          bounce: new Uint8Array(GL_MAX)
+        };
+        return glState;
+      };
 
       const resizeBurst = () => {
         burstCanvas.width = window.innerWidth;
         burstCanvas.height = window.innerHeight;
+        if (glCanvas) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          glCanvas.width = Math.floor(window.innerWidth * dpr);
+          glCanvas.height = Math.floor(window.innerHeight * dpr);
+        }
       };
       resizeBurst();
       window.addEventListener('resize', resizeBurst);
 
-      const MAX_PARTICLES = 480;
+      const addWebGLParticles = (count, { recycle = false } = {}) => {
+        const st = initWebGL2Engine();
+        if (!st) return 0;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const space = GL_MAX - glCount;
+        const toAdd = Math.min(count, space);
+        const { x, y, vx, vy, rot, vrot, size, grav, bounce } = st;
+
+        for (let k = 0; k < toAdd; k++) {
+          const i = glCount++;
+          const mode = i % 3;
+          if (mode === 0) {
+            // Overhead torrential rain
+            x[i] = Math.random() * w;
+            y[i] = recycle ? Math.random() * h : -20 - Math.random() * h * 0.9;
+            vx[i] = (Math.random() - 0.5) * 9;
+            vy[i] = 4 + Math.random() * 10;
+          } else if (mode === 1) {
+            // Side cannons
+            const left = (i & 1) === 0;
+            x[i] = left ? -10 - Math.random() * 80 : w + 10 + Math.random() * 80;
+            y[i] = Math.random() * h * 0.85;
+            vx[i] = (left ? 1 : -1) * (10 + Math.random() * 18);
+            vy[i] = -6 - Math.random() * 12;
+          } else {
+            // Bottom eruption
+            x[i] = Math.random() * w;
+            y[i] = h + Math.random() * 60;
+            vx[i] = (Math.random() - 0.5) * 14;
+            vy[i] = -14 - Math.random() * 16;
+          }
+          rot[i] = Math.random() * 6.283185;
+          vrot[i] = (Math.random() - 0.5) * 0.42;
+          size[i] = 20 + Math.random() * 34;
+          grav[i] = 0.28 + Math.random() * 0.22;
+          bounce[i] = recycle ? 99 : (2 + (i & 1));
+        }
+
+        if (!glRunning && glCount > 0) {
+          glRunning = true;
+          glHudLast = performance.now();
+          glHudFrames = 0;
+          requestAnimationFrame(animateWebGLStorm);
+        }
+        return toAdd;
+      };
+
+      const animateWebGLStorm = (now) => {
+        if (!glState || !glRunning) return;
+        const { gl, prog, vao, instBuf, instData, uRes, x, y, vx, vy, rot, vrot, size, grav, bounce } = glState;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const mx = vortexMouse.x;
+        const my = vortexMouse.y;
+        const mActive = vortexMouse.active;
+
+        let alive = 0;
+        for (let i = 0; i < glCount; i++) {
+          let px = x[i];
+          let py = y[i];
+          let pvx = vx[i];
+          let pvy = vy[i] + grav[i];
+          let prot = rot[i] + vrot[i];
+          let b = bounce[i];
+
+          // Mouse vortex shockwave repulsion
+          if (mActive) {
+            const dx = px - mx;
+            const dy = py - my;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 26000 && d2 > 4) {
+              const inv = 1 / Math.sqrt(d2);
+              const force = (1 - Math.sqrt(d2) / 161.2) * 3.4;
+              pvx += dx * inv * force - dy * inv * force * 0.4;
+              pvy += dy * inv * force + dx * inv * force * 0.4;
+            }
+          }
+
+          px += pvx;
+          py += pvy;
+
+          if (glLoopRecycle) {
+            if (py > h + 40) {
+              py = -24;
+              px = Math.random() * w;
+              pvy = 3 + Math.random() * 9;
+              pvx = (Math.random() - 0.5) * 8;
+            } else if (px < -60) {
+              px = w + 40;
+            } else if (px > w + 60) {
+              px = -40;
+            }
+          } else {
+            if (b > 0 && py > h - 12 && pvy > 0) {
+              py = h - 12;
+              pvy *= -0.68;
+              pvx *= 0.88;
+              b--;
+            }
+            if (py > h + 90 || px < -160 || px > w + 160) {
+              continue; // compact out
+            }
+          }
+
+          x[alive] = px;
+          y[alive] = py;
+          vx[alive] = pvx;
+          vy[alive] = pvy;
+          rot[alive] = prot;
+          vrot[alive] = vrot[i];
+          size[alive] = size[i];
+          grav[alive] = grav[i];
+          bounce[alive] = b;
+
+          const base = alive * 4;
+          instData[base] = px;
+          instData[base + 1] = py;
+          instData[base + 2] = prot;
+          instData[base + 3] = size[i];
+          alive++;
+        }
+
+        glCount = alive;
+
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        if (glCount > 0) {
+          gl.useProgram(prog);
+          gl.uniform2f(uRes, w, h);
+          gl.bindVertexArray(vao);
+          gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, instData.subarray(0, glCount * 4));
+          gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, glCount);
+        }
+
+        // Update live FPS HUD
+        glHudFrames++;
+        if (now - glHudLast >= 250) {
+          glHudFps = Math.round((glHudFrames * 1000) / (now - glHudLast));
+          glBenchLastFps = glHudFps;
+          glHudFrames = 0;
+          glHudLast = now;
+        }
+        if (stormHud && stormHudText) {
+          if (glCount > 0) {
+            const tag = glBenchActive ? 'BENCH · WEBGL2' : 'WEBGL2 GPU';
+            stormHudText.textContent = `${tag} · ${glCount.toLocaleString()} 本 · ${glHudFps} FPS`;
+            stormHud.classList.add('is-active');
+            stormHud.classList.toggle('is-hot', glHudFps < 45);
+          } else if (particles.length < 60) {
+            stormHud.classList.remove('is-active', 'is-hot');
+          }
+        }
+
+        if (glCount > 0) {
+          requestAnimationFrame(animateWebGLStorm);
+        } else {
+          glRunning = false;
+          glLoopRecycle = false;
+          if (stormHud && particles.length < 60) {
+            stormHud.classList.remove('is-active', 'is-hot');
+          }
+        }
+      };
+
+      const launchMeltdown = (requested = 50000) => {
+        const target = Math.max(1000, Math.min(GL_MAX, Math.floor(Number(requested) || 50000)));
+        if (!initWebGL2Engine()) {
+          // Graceful fallback if WebGL2 unavailable
+          return { engine: 'Canvas 2D', count: spawnToothpickStorm(Math.min(target, 5000), { overdrive: true }) };
+        }
+        glLoopRecycle = false;
+        glBenchActive = false;
+        clearInterval(glBenchTimer);
+
+        // Spawn in 4 punchy micro-waves within 450ms so ALL toothpicks collide simultaneously on screen!
+        const chunks = 4;
+        const perChunk = Math.ceil(target / chunks);
+        for (let c = 0; c < chunks; c++) {
+          const batch = c === chunks - 1 ? target - perChunk * c : perChunk;
+          if (c === 0) addWebGLParticles(batch, { recycle: false });
+          else stormTimers.push(setTimeout(() => addWebGLParticles(batch, { recycle: false }), c * 120));
+        }
+
+        if (!reducedMotion) {
+          const targets = [heroSection, document.querySelector('main')].filter(Boolean);
+          targets.forEach((el) => {
+            el.classList.remove('is-storm-shake');
+            void el.offsetWidth;
+            el.classList.add('is-storm-shake');
+            stormTimers.push(setTimeout(() => el.classList.remove('is-storm-shake'), 450));
+          });
+        }
+        return { engine: 'WebGL2 Instanced', count: target };
+      };
+
+      const startGpuBenchmark = (onFinish) => {
+        if (!initWebGL2Engine()) {
+          showToast('WebGL2 非対応環境です');
+          return false;
+        }
+        stopToothpickStorm();
+        glLoopRecycle = true;
+        glBenchActive = true;
+        glBenchLowFpsStreak = 0;
+        glBenchPeak = 0;
+        glBenchLastFps = 60;
+
+        addWebGLParticles(10000, { recycle: true });
+        glBenchPeak = glCount;
+        showToast('GPU BENCHMARK 開始 (30FPS割るまで増殖)');
+
+        glBenchTimer = setInterval(() => {
+          if (!glBenchActive) return;
+          glBenchPeak = Math.max(glBenchPeak, glCount);
+
+          if (glBenchLastFps < 30) {
+            glBenchLowFpsStreak++;
+          } else {
+            glBenchLowFpsStreak = 0;
+          }
+
+          if (glBenchLowFpsStreak >= 2 || glCount >= GL_MAX) {
+            const peak = glBenchPeak;
+            const finalFps = glBenchLastFps;
+            stopToothpickStorm();
+            const rank = peak >= 250000 ? 'GOD TIER (怪物GPU)'
+              : peak >= 150000 ? 'SSS (Apple Silicon級の化け物)'
+              : peak >= 80000 ? 'SS (超ハイスペック)'
+              : peak >= 40000 ? 'S (つよい)'
+              : 'A (いい感じ)';
+            showToast(`BENCH完了: ${peak.toLocaleString()}本 (${rank})`);
+            if (typeof onFinish === 'function') {
+              onFinish({ peak, finalFps, rank });
+            }
+            return;
+          }
+
+          addWebGLParticles(15000, { recycle: true });
+        }, 900);
+
+        return true;
+      };
 
       const pushParticle = (p) => {
-        if (particles.length >= MAX_PARTICLES) {
+        if (particles.length >= activeMaxParticles) {
           particles.shift();
         }
         particles.push(p);
@@ -2784,9 +3620,39 @@
       const startBurstLoop = () => {
         if (!burstRunning) {
           burstRunning = true;
+          hudLastTime = performance.now();
+          hudFrames = 0;
           requestAnimationFrame(animateBurst);
         }
       };
+
+      const stopToothpickStorm = () => {
+        stormTimers.forEach(clearTimeout);
+        stormTimers = [];
+        clearInterval(glBenchTimer);
+        glBenchActive = false;
+        glLoopRecycle = false;
+        glCount = 0;
+        glRunning = false;
+        if (glState) {
+          glState.gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+          glState.gl.clearColor(0, 0, 0, 0);
+          glState.gl.clear(glState.gl.COLOR_BUFFER_BIT);
+        }
+        particles.length = 0;
+        burstCtx.setTransform(1, 0, 0, 1, 0, 0);
+        burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+        if (stormHud) stormHud.classList.remove('is-active', 'is-hot');
+        burstRunning = false;
+        activeMaxParticles = 600;
+      };
+
+      if (stormHudStop) {
+        stormHudStop.addEventListener('click', () => {
+          stopToothpickStorm();
+          showToast('STORM STOPPED');
+        });
+      }
 
       const spawnToothpicks = (originX, originY, count) => {
         for (let i = 0; i < count; i++) {
@@ -2801,135 +3667,180 @@
             rot: Math.random() * Math.PI * 2,
             vrot: (Math.random() - 0.5) * 0.28,
             gravity: 0.45,
-            bounces: 0,
-            alpha: 1
+            bounces: 0
           });
         }
         startBurstLoop();
       };
 
-      const spawnToothpickStorm = () => {
+      const spawnToothpickStorm = (rawCount = 150, { overdrive = false } = {}) => {
         const w = burstCanvas.width;
         const h = burstCanvas.height;
+        const cap = overdrive ? 5000 : 1000;
+        const total = Math.max(1, Math.min(cap, Math.floor(Number(rawCount) || 150)));
+        activeMaxParticles = Math.max(activeMaxParticles, Math.min(2600, total + 200));
 
-        // Wave 1: Left & right side cannons
-        for (let i = 0; i < 48; i++) {
-          const fromLeft = i % 2 === 0;
-          pushParticle({
-            x: fromLeft ? -20 : w + 20,
-            y: h * (0.2 + Math.random() * 0.65),
-            vx: (fromLeft ? 1 : -1) * (10 + Math.random() * 15),
-            vy: -6 - Math.random() * 11,
-            size: 32 + Math.random() * 44,
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.38,
-            gravity: 0.36,
-            bounces: 1,
-            alpha: 1
-          });
+        const spawnWave = (mode, count) => {
+          for (let i = 0; i < count; i++) {
+            if (mode === 'sides') {
+              const fromLeft = i % 2 === 0;
+              pushParticle({
+                x: fromLeft ? -20 : w + 20,
+                y: h * (0.15 + Math.random() * 0.72),
+                vx: (fromLeft ? 1 : -1) * (10 + Math.random() * 17),
+                vy: -6 - Math.random() * 12,
+                size: 28 + Math.random() * 44,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.4,
+                gravity: 0.36,
+                bounces: overdrive ? 0 : 1
+              });
+            } else if (mode === 'rain') {
+              pushParticle({
+                x: Math.random() * w,
+                y: -40 - Math.random() * 320,
+                vx: (Math.random() - 0.5) * 7,
+                vy: 3 + Math.random() * 9,
+                size: 22 + Math.random() * 50,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.34,
+                gravity: 0.34,
+                bounces: !overdrive && Math.random() < 0.4 ? 1 : 0
+              });
+            } else {
+              const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.0;
+              const speed = 11 + Math.random() * 16;
+              pushParticle({
+                x: w * (0.2 + Math.random() * 0.6),
+                y: h + 10,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                size: 26 + Math.random() * 44,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.42,
+                gravity: 0.4,
+                bounces: 0
+              });
+            }
+          }
+          startBurstLoop();
+        };
+
+        // Split total across smooth staggered waves (scales gracefully from 1 to 5,000!)
+        const waveCount = total <= 180 ? 3 : Math.min(14, Math.ceil(total / 260));
+        const modes = ['sides', 'rain', 'fountain'];
+        let remaining = total;
+
+        for (let step = 0; step < waveCount; step++) {
+          const batch = step === waveCount - 1 ? remaining : Math.ceil(remaining / (waveCount - step));
+          remaining -= batch;
+          const mode = modes[step % modes.length];
+          const delay = step === 0 ? 0 : step * (overdrive ? 170 : 190);
+
+          if (delay === 0) {
+            spawnWave(mode, batch);
+          } else {
+            stormTimers.push(setTimeout(() => spawnWave(mode, batch), delay));
+          }
         }
 
-        // Wave 2: Overhead toothpick rain
-        setTimeout(() => {
-          for (let i = 0; i < 64; i++) {
-            pushParticle({
-              x: Math.random() * w,
-              y: -40 - Math.random() * 260,
-              vx: (Math.random() - 0.5) * 6,
-              vy: 3 + Math.random() * 7,
-              size: 24 + Math.random() * 52,
-              rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 0.32,
-              gravity: 0.32,
-              bounces: Math.random() < 0.45 ? 1 : 0,
-              alpha: 1
-            });
-          }
-          startBurstLoop();
-        }, 180);
-
-        // Wave 3: Center fountain finale
-        setTimeout(() => {
-          for (let i = 0; i < 36; i++) {
-            const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.8;
-            const speed = 11 + Math.random() * 14;
-            pushParticle({
-              x: w * 0.5 + (Math.random() - 0.5) * 120,
-              y: h + 10,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              size: 30 + Math.random() * 42,
-              rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 0.4,
-              gravity: 0.4,
-              bounces: 0,
-              alpha: 1
-            });
-          }
-          startBurstLoop();
-        }, 420);
-
-        startBurstLoop();
-
         // Subtle screen shake (on hero & main, never body so fixed UI stays rock-solid)
-        if (!reducedMotion) {
+        if (!reducedMotion && total >= 40) {
           const targets = [heroSection, document.querySelector('main')].filter(Boolean);
           targets.forEach((el) => {
             el.classList.remove('is-storm-shake');
             void el.offsetWidth;
             el.classList.add('is-storm-shake');
-            setTimeout(() => el.classList.remove('is-storm-shake'), 450);
+            stormTimers.push(setTimeout(() => el.classList.remove('is-storm-shake'), 450));
           });
         }
+
+        return total;
       };
 
-      const animateBurst = () => {
+      const animateBurst = (now) => {
+        burstCtx.setTransform(1, 0, 0, 1, 0, 0);
         burstCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
         burstCtx.imageSmoothingEnabled = false;
 
+        const cw = burstCanvas.width;
+        const ch = burstCanvas.height;
+
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
-          p.vy += p.gravity ?? 0.45;
+          p.vy += p.gravity;
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vrot;
 
-          if (p.bounces > 0 && p.y > burstCanvas.height - p.size * 0.35 && p.vy > 0) {
-            p.y = burstCanvas.height - p.size * 0.35;
+          if (p.bounces > 0 && p.y > ch - p.size * 0.35 && p.vy > 0) {
+            p.y = ch - p.size * 0.35;
             p.vy *= -0.56;
             p.vx *= 0.82;
             p.bounces--;
           }
 
-          if (p.y > burstCanvas.height + 90 || p.x < -140 || p.x > burstCanvas.width + 140) {
+          if (p.y > ch + 90 || p.x < -140 || p.x > cw + 140) {
             particles.splice(i, 1);
             continue;
           }
-          burstCtx.save();
-          burstCtx.translate(p.x, p.y);
-          burstCtx.rotate(p.rot);
-          burstCtx.globalAlpha = p.alpha;
-          burstCtx.drawImage(toothpickImg, -p.size / 2, -p.size / 2, p.size, p.size);
-          burstCtx.restore();
+
+          const cos = Math.cos(p.rot);
+          const sin = Math.sin(p.rot);
+          const half = p.size * 0.5;
+          burstCtx.setTransform(cos, sin, -sin, cos, p.x, p.y);
+          burstCtx.drawImage(toothpickSprite, -half, -half, p.size, p.size);
+        }
+
+        burstCtx.setTransform(1, 0, 0, 1, 0, 0);
+
+        // Live FPS & active particle HUD during heavy storms
+        hudFrames++;
+        if (now - hudLastTime >= 250) {
+          hudFps = Math.round((hudFrames * 1000) / (now - hudLastTime));
+          hudFrames = 0;
+          hudLastTime = now;
+        }
+        if (stormHud && stormHudText && !glRunning) {
+          if (particles.length >= 60) {
+            stormHudText.textContent = `CANVAS 2D · ${particles.length.toLocaleString()} 本 · ${hudFps} FPS`;
+            stormHud.classList.add('is-active');
+            stormHud.classList.toggle('is-hot', hudFps < 45);
+          } else {
+            stormHud.classList.remove('is-active', 'is-hot');
+          }
         }
 
         if (particles.length > 0) {
           requestAnimationFrame(animateBurst);
         } else {
           burstRunning = false;
+          activeMaxParticles = 600;
+          if (stormHud && !glRunning) stormHud.classList.remove('is-active', 'is-hot');
         }
       };
 
-      // Secret cheat code: type "tumayouzi" anywhere to unleash Toothpick Storm
-      const SECRET_CODE = 'tumayouzi';
+      // Secret cheat codes: "tumayouzi" (150) / "tumayouzigod" (2,500) / "tumayouzimelt" (50,000 WebGL2!)
       let keyBuffer = '';
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (glRunning || burstRunning) && !document.getElementById('cmd-modal')?.classList.contains('is-open')) {
+          stopToothpickStorm();
+          showToast('STORM STOPPED');
+          return;
+        }
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
         if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
-        keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-SECRET_CODE.length);
-        if (keyBuffer === SECRET_CODE) {
+        keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-18);
+        if (keyBuffer.endsWith('tumayouzimelt')) {
           keyBuffer = '';
-          spawnToothpickStorm();
+          launchMeltdown(50000);
+          showToast('MELTDOWN: WebGL2 つまよーじ 50,000本!!');
+        } else if (keyBuffer.endsWith('tumayouzigod')) {
+          keyBuffer = '';
+          spawnToothpickStorm(2500, { overdrive: true });
+          showToast('GOD CODE: つまよーじ 2,500本 OVERDRIVE!!');
+        } else if (keyBuffer.endsWith('tumayouzi')) {
+          spawnToothpickStorm(150);
           showToast('CHEAT ACTIVATED: つまよーじストーム!!');
         }
       });
@@ -2984,74 +3895,6 @@
         });
       });
 
-      /* ==================================================
-         11. OPTIONAL AMBIENT PENTATONIC SYNTH (MUSIC CARD)
-      ================================================== */
-      const musicCard = document.getElementById('music-card');
-      const soundState = document.getElementById('sound-state');
-      let audioCtx = null;
-      let synthInterval = null;
-      let isPlaying = false;
-
-      const scaleFreqs = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
-
-      const playChillNote = () => {
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const freq = scaleFreqs[Math.floor(Math.random() * scaleFreqs.length)];
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 1.65);
-      };
-
-      const toggleMusic = () => {
-        if (!isPlaying) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) {
-            showToast('Web Audio 非対応ブラウザです');
-            return;
-          }
-          audioCtx = audioCtx || new AudioContextClass();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          isPlaying = true;
-          musicCard.classList.add('is-playing');
-          musicCard.setAttribute('aria-pressed', 'true');
-          soundState.textContent = '● SYNTH: PLAYING (CLICK TO STOP)';
-          playChillNote();
-          synthInterval = setInterval(playChillNote, 820);
-        } else {
-          isPlaying = false;
-          clearInterval(synthInterval);
-          musicCard.classList.remove('is-playing');
-          musicCard.setAttribute('aria-pressed', 'false');
-          soundState.textContent = '● SYNTH: OFF';
-        }
-      };
-
-      musicCard.addEventListener('click', toggleMusic);
-      musicCard.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggleMusic();
-        }
-      });
-
-      /* ==================================================
-         12. LIVE GITHUB REPOSITORIES FEED
-      ================================================== */
-      const reposGrid = document.getElementById('repos-grid');
-
       const escapeHTML = (str) =>
         String(str).replace(/[&<>"']/g, (m) => ({
           '&': '&amp;',
@@ -3060,6 +3903,320 @@
           '"': '&quot;',
           "'": '&#39;'
         }[m]));
+
+      /* ==================================================
+         11. INTERACTIVE MINI TERMINAL & COMMAND PALETTE (⌘K)
+      ================================================== */
+      const termBody = document.getElementById('term-body');
+      const termForm = document.getElementById('term-form');
+      const termInput = document.getElementById('term-input');
+      const termHistory = [];
+      let termHistIdx = -1;
+
+      const appendTermLine = (html, cls = 'is-out') => {
+        if (!termBody) return;
+        const div = document.createElement('div');
+        div.className = `term-line ${cls}`;
+        div.innerHTML = html;
+        termBody.appendChild(div);
+        termBody.scrollTop = termBody.scrollHeight;
+      };
+
+      const runTerminalCmd = (raw) => {
+        const input = raw.trim();
+        if (!input) return;
+        const cmd = input.toLowerCase();
+
+        termHistory.push(input);
+        termHistIdx = termHistory.length;
+        appendTermLine(`$ ${escapeHTML(input)}`, 'is-cmd');
+
+        if (cmd === 'clear' || cmd === 'cls') {
+          termBody.innerHTML = '';
+          return;
+        }
+        if (cmd === 'help' || cmd === '?') {
+          appendTermLine('Available: <strong>whoami</strong>, <strong>stack</strong>, <strong>origo</strong>, <strong>links</strong>, <strong>theme</strong>, <strong>storm [本数]</strong>, <strong>bench</strong>, <strong>stop</strong>, <strong>boot</strong>, <strong>clear</strong> <span style="opacity:0.6">(※裏コマンド: gpu / meltdown [本数])</span>');
+          return;
+        }
+        if (cmd === 'whoami') {
+          appendTermLine('つまよーじ (tumayouzi_Dev) — Web開発に人生を捧げた個人開発者。コード開発以外、自分のアイデンティティではない。');
+          return;
+        }
+        if (cmd === 'stack') {
+          appendTermLine('Frontend: HTML5 / CSS3 / JavaScript · DB: Supabase · Deploy: Vercel / GitHub · Core: 勢いとノリ');
+          return;
+        }
+        if (cmd === 'origo') {
+          appendTermLine('自作SNS <strong>Origo</strong> (Beta) — <a href="https://origo-sns.vercel.app/profile/8mykg" target="_blank" rel="noopener noreferrer">origo-sns.vercel.app/profile/8mykg ↗</a>');
+          return;
+        }
+        if (cmd === 'links' || cmd === 'sns') {
+          appendTermLine('7 nodes: Origo / GitHub / X / YouTube / Discord / Reddit / SUSM → <a href="#connect">#connect へ移動</a>');
+          return;
+        }
+        if (cmd === 'theme' || cmd === 'invert') {
+          const rect = toggleBtn.getBoundingClientRect();
+          triggerManualToggle(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          appendTermLine('Reality inverted.');
+          return;
+        }
+        if (cmd === 'stop' || cmd === 'calm') {
+          stopToothpickStorm();
+          appendTermLine('All toothpicks cleared.');
+          showToast('STORM STOPPED');
+          return;
+        }
+        if (cmd === 'bench' || cmd === 'benchmark') {
+          const ok = startGpuBenchmark(({ peak, finalFps, rank }) => {
+            appendTermLine(`<strong>[BENCHMARK RESULT]</strong> 最大同時描画: <strong>${peak.toLocaleString()} 本</strong> · 終端FPS: <strong>${finalFps}</strong> · 判定: <strong>${rank}</strong>`);
+          });
+          if (ok) {
+            appendTermLine('<strong>[WEBGL2 BENCHMARK]</strong> 10,000本から毎秒 +15,000本ずつ増殖中… (30FPS未満 or 300,000本で自動終了 / <strong>ESC</strong> で中断)');
+          }
+          return;
+        }
+        const parts = cmd.split(/\s+/);
+        if (parts[0] === 'meltdown' || parts[0] === 'nuke' || (parts[0] === 'gpu' && parts[1] === 'max')) {
+          const numArg = parts.slice(1).find((p) => /^\d+$/.test(p));
+          const req = numArg ? parseInt(numArg, 10) : 50000;
+          const res = launchMeltdown(req);
+          showToast(`MELTDOWN: ${res.count.toLocaleString()}本 (${res.engine})!!`);
+          appendTermLine(`<strong>[MELTDOWN · ${res.engine}]</strong> つまよーじ <strong>${res.count.toLocaleString()}本</strong> 同時展開!! マウスでかき混ぜられます (最大 300,000本 / <strong>ESC</strong> で停止)`);
+          return;
+        }
+        if (cmd === 'overdrive' || cmd === 'gpu' || cmd === 'apocalypse') {
+          const res = launchMeltdown(25000);
+          showToast(`OVERDRIVE: つまよーじ ${res.count.toLocaleString()}本 (${res.engine})!!`);
+          appendTermLine(`<strong>[OVERDRIVE · ${res.engine}]</strong> つまよーじ <strong>${res.count.toLocaleString()}本</strong> 投下中… 本気の限界テストは <strong>meltdown 150000</strong> か <strong>bench</strong> で!!`);
+          return;
+        }
+        if (parts[0] === 'storm' || parts[0] === 'tumayouzi') {
+          const hasMelt = parts.some((p) => ['--meltdown', 'meltdown', 'melt', 'nuke'].includes(p));
+          const hasOverdriveFlag = parts.some((p) => ['--overdrive', '-f', '--force', 'max', 'god', 'overdrive'].includes(p));
+          const numArg = parts.slice(1).find((p) => /^\d+$/.test(p));
+          const requested = numArg ? parseInt(numArg, 10) : (hasMelt ? 50000 : hasOverdriveFlag ? 10000 : 150);
+
+          if (hasMelt || requested > 5000) {
+            const res = launchMeltdown(requested);
+            showToast(`WEBGL2 MELTDOWN: ${res.count.toLocaleString()}本!!`);
+            appendTermLine(`<strong>[WEBGL2 ENGINE]</strong> 5,000本超えを検知 → GPUインスタンシング切替: <strong>${res.count.toLocaleString()}本</strong> 展開!! (最大 300,000本)`);
+          } else if (hasOverdriveFlag) {
+            const launched = spawnToothpickStorm(requested, { overdrive: true });
+            showToast(`OVERDRIVE: つまよーじ ${launched.toLocaleString()}本!!`);
+            appendTermLine(`<strong>[OVERDRIVE]</strong> つまよーじ <strong>${launched.toLocaleString()}本</strong> 発射!!`);
+          } else {
+            const launched = spawnToothpickStorm(requested, { overdrive: false });
+            showToast(`TOOTHPICK STORM: ${launched.toLocaleString()}本!!`);
+            if (requested > 1000) {
+              appendTermLine(`通常上限の <strong>1,000本</strong> で発射中！本気を出すなら <strong>meltdown 100000</strong> か <strong>bench</strong> を打て…`);
+            } else {
+              appendTermLine(`Launching <strong>${launched.toLocaleString()}</strong> toothpicks across viewport...`);
+            }
+          }
+          return;
+        }
+        if (cmd === 'boot' || cmd === 'reboot') {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          startBootSequence();
+          return;
+        }
+        if (cmd.startsWith('sudo')) {
+          appendTermLine('Permission denied: つまよーじの権限は誰にも奪えません。');
+          return;
+        }
+        appendTermLine(`zsh: command not found: ${escapeHTML(input)} (type "help")`);
+      };
+
+      if (termForm && termInput) {
+        termForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          runTerminalCmd(termInput.value);
+          termInput.value = '';
+        });
+
+        termInput.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowUp' && termHistory.length > 0) {
+            e.preventDefault();
+            termHistIdx = Math.max(0, termHistIdx - 1);
+            termInput.value = termHistory[termHistIdx] || '';
+          } else if (e.key === 'ArrowDown' && termHistory.length > 0) {
+            e.preventDefault();
+            termHistIdx = Math.min(termHistory.length, termHistIdx + 1);
+            termInput.value = termHistory[termHistIdx] || '';
+          }
+        });
+
+        document.querySelectorAll('.term-chip').forEach((chip) => {
+          chip.addEventListener('click', () => runTerminalCmd(chip.dataset.cmd || ''));
+        });
+      }
+
+      /* Command Palette (⌘K / Ctrl+K) */
+      const cmdModal = document.getElementById('cmd-modal');
+      const cmdSearch = document.getElementById('cmd-search');
+      const cmdList = document.getElementById('cmd-list');
+      const cmdTrigger = document.getElementById('cmd-trigger');
+      let cmdActiveIdx = 0;
+
+      const paletteActions = [
+        { label: 'Invert Theme (Black ⇄ White)', sub: 'Action · D', keys: 'theme dark light black white invert', run: () => {
+          const rect = toggleBtn.getBoundingClientRect();
+          triggerManualToggle(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }},
+        { label: 'Unleash Toothpick Storm (150)', sub: 'Easter Egg', keys: 'tumayouzi storm toothpick つまよーじ', run: () => {
+          spawnToothpickStorm(150);
+          showToast('PALETTE EXEC: つまよーじ 150本!!');
+        }},
+        { label: 'Toothpick Storm — MEGA (600)', sub: 'Easter Egg', keys: 'tumayouzi storm mega 600 つまよーじ', run: () => {
+          spawnToothpickStorm(600);
+          showToast('MEGA STORM: つまよーじ 600本!!');
+        }},
+        { label: 'Toothpick Storm — OVERDRIVE (25,000)', sub: 'Secret · WebGL2', keys: 'overdrive gpu god 25000 max storm つまよーじ', run: () => {
+          launchMeltdown(25000);
+          showToast('OVERDRIVE: WebGL2 つまよーじ 25,000本!!');
+        }},
+        { label: 'Toothpick MELTDOWN (100,000 · WebGL2)', sub: 'GPU Stress', keys: 'meltdown nuke 100000 webgl gpu つまよーじ', run: () => {
+          launchMeltdown(100000);
+          showToast('MELTDOWN: WebGL2 つまよーじ 100,000本!!');
+        }},
+        { label: 'Run GPU Toothpick Benchmark (Auto Escalate)', sub: 'Benchmark · Max 300k', keys: 'bench benchmark fps gpu mac test', run: () => {
+          document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+          startGpuBenchmark(({ peak, finalFps, rank }) => {
+            appendTermLine(`<strong>[BENCHMARK RESULT]</strong> 最大同時描画: <strong>${peak.toLocaleString()} 本</strong> · 終端FPS: <strong>${finalFps}</strong> · 判定: <strong>${rank}</strong>`);
+          });
+        }},
+        { label: 'Replay Boot Sequence', sub: 'Action', keys: 'boot intro splash 起動', run: () => {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          startBootSequence();
+        }},
+        { label: 'Focus Mini Terminal', sub: 'Dev Tool', keys: 'terminal zsh shell cli', run: () => {
+          document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => termInput?.focus(), 380);
+        }},
+        { label: 'Jump to About Me', sub: 'Section 01', keys: 'about profile', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Tech Stack', sub: 'Section 02', keys: 'skills stack supabase vercel', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Latest Works', sub: 'Section 03', keys: 'works repos github', run: () => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Jump to Connect (7 SNS)', sub: 'Section 04', keys: 'connect links sns', run: () => document.getElementById('connect')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Open Origo (My Own SNS)', sub: 'External ↗', keys: 'origo sns', run: () => window.open('https://origo-sns.vercel.app/profile/8mykg', '_blank', 'noopener,noreferrer') },
+        { label: 'Open GitHub (@8mykg)', sub: 'External ↗', keys: 'github code', run: () => window.open('https://github.com/8mykg', '_blank', 'noopener,noreferrer') },
+        { label: 'Open X (@fafogame5)', sub: 'External ↗', keys: 'x twitter', run: () => window.open('https://x.com/fafogame5', '_blank', 'noopener,noreferrer') },
+        { label: 'Open YouTube (@8mykg)', sub: 'External ↗', keys: 'youtube video', run: () => window.open('https://www.youtube.com/@8mykg', '_blank', 'noopener,noreferrer') },
+        { label: 'Join Discord Server', sub: 'External ↗', keys: 'discord server', run: () => window.open('https://discord.gg/hV2vvHx8BM', '_blank', 'noopener,noreferrer') },
+        { label: 'Open Reddit (u/8mykg)', sub: 'External ↗', keys: 'reddit', run: () => window.open('https://www.reddit.com/user/8mykg/', '_blank', 'noopener,noreferrer') },
+        { label: 'Open SUSM (susm.site)', sub: 'External ↗', keys: 'susm sns', run: () => window.open('https://susm.site/profile/8mykg', '_blank', 'noopener,noreferrer') }
+      ];
+
+      let filteredCmds = paletteActions;
+
+      const closePalette = () => {
+        if (!cmdModal) return;
+        cmdModal.classList.remove('is-open');
+      };
+
+      const renderPalette = (query = '') => {
+        if (!cmdList) return;
+        const q = query.trim().toLowerCase();
+        filteredCmds = q
+          ? paletteActions.filter((a) => `${a.label} ${a.sub} ${a.keys}`.toLowerCase().includes(q))
+          : paletteActions;
+        cmdActiveIdx = 0;
+
+        if (filteredCmds.length === 0) {
+          cmdList.innerHTML = '<div class="cmd-empty">一致するコマンドがありません</div>';
+          return;
+        }
+
+        cmdList.innerHTML = filteredCmds.map((item, idx) => `
+          <button type="button" class="cmd-item${idx === 0 ? ' is-active' : ''}" data-idx="${idx}" role="option">
+            <span>${escapeHTML(item.label)}</span>
+            <span class="cmd-item-sub">${escapeHTML(item.sub)}</span>
+          </button>
+        `).join('');
+
+        cmdList.querySelectorAll('.cmd-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const action = filteredCmds[Number(btn.dataset.idx)];
+            closePalette();
+            action?.run();
+          });
+        });
+      };
+
+      const openPalette = () => {
+        if (!cmdModal || document.body.classList.contains('is-booting')) return;
+        cmdModal.classList.add('is-open');
+        cmdSearch.value = '';
+        renderPalette('');
+        requestAnimationFrame(() => cmdSearch.focus());
+      };
+
+      if (cmdTrigger) cmdTrigger.addEventListener('click', openPalette);
+
+      if (cmdModal && cmdSearch) {
+        cmdModal.addEventListener('click', (e) => {
+          if (e.target === cmdModal) closePalette();
+        });
+
+        cmdSearch.addEventListener('input', (e) => renderPalette(e.target.value));
+
+        cmdSearch.addEventListener('keydown', (e) => {
+          const items = cmdList.querySelectorAll('.cmd-item');
+          if (e.key === 'Escape') {
+            closePalette();
+            return;
+          }
+          if (e.key === 'ArrowDown' && items.length > 0) {
+            e.preventDefault();
+            cmdActiveIdx = (cmdActiveIdx + 1) % items.length;
+          } else if (e.key === 'ArrowUp' && items.length > 0) {
+            e.preventDefault();
+            cmdActiveIdx = (cmdActiveIdx - 1 + items.length) % items.length;
+          } else if (e.key === 'Enter' && filteredCmds[cmdActiveIdx]) {
+            e.preventDefault();
+            const action = filteredCmds[cmdActiveIdx];
+            closePalette();
+            action.run();
+            return;
+          } else {
+            return;
+          }
+          items.forEach((el, i) => el.classList.toggle('is-active', i === cmdActiveIdx));
+          items[cmdActiveIdx]?.scrollIntoView({ block: 'nearest' });
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (cmdModal.classList.contains('is-open')) closePalette();
+            else openPalette();
+          } else if (e.key === 'Escape' && cmdModal.classList.contains('is-open')) {
+            closePalette();
+          }
+        });
+      }
+
+      /* ==================================================
+         12. LIVE GITHUB REPOSITORIES & TELEMETRY FEED
+      ================================================== */
+      const reposGrid = document.getElementById('repos-grid');
+      const statRepos = document.getElementById('stat-repos');
+      const statStars = document.getElementById('stat-stars');
+      const statFollowers = document.getElementById('stat-followers');
+
+      // Fetch live GitHub user telemetry (repos & followers)
+      fetch('https://api.github.com/users/8mykg')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((user) => {
+          if (!user) return;
+          if (statRepos && typeof user.public_repos === 'number') {
+            statRepos.textContent = String(user.public_repos);
+          }
+          if (statFollowers && typeof user.followers === 'number') {
+            statFollowers.textContent = String(user.followers);
+          }
+        })
+        .catch(() => {});
 
       const renderFallbackRepo = () => {
         reposGrid.innerHTML = `
@@ -3081,7 +4238,7 @@
         observeReveals(reposGrid);
       };
 
-      fetch('https://api.github.com/users/8mykg/repos?sort=updated&per_page=8')
+      fetch('https://api.github.com/users/8mykg/repos?sort=updated&per_page=30')
         .then((res) => {
           if (!res.ok) throw new Error('GitHub API error');
           return res.json();
@@ -3091,6 +4248,9 @@
             renderFallbackRepo();
             return;
           }
+          const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+          if (statStars) statStars.textContent = String(totalStars);
+
           const nonForks = repos.filter((r) => !r.fork);
           const list = (nonForks.length > 0 ? nonForks : repos).slice(0, 6);
 
