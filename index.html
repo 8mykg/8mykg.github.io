@@ -1385,6 +1385,252 @@
       color: var(--text-muted);
     }
 
+    /* Flagship Origo Showcase & 3D Wireframe Toothpick */
+    .flagship-grid {
+      margin-bottom: 1.25rem;
+    }
+
+    .flagship-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.4rem;
+      border-color: var(--border-strong);
+    }
+
+    .flagship-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .flagship-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .flagship-logo svg {
+      width: 40px;
+      height: 40px;
+      color: var(--text);
+    }
+
+    .flagship-title {
+      font-family: 'Outfit', var(--font-sans);
+      font-size: clamp(1.8rem, 3.6vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .flagship-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.35rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .flagship-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .flagship-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.1rem;
+    }
+
+    .flagship-tag {
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .flagship-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .flagship-url {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .toothpick3d-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      padding: 1.5rem;
+    }
+
+    .toothpick3d-stage {
+      position: relative;
+      flex: 1;
+      min-height: 185px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .toothpick3d-stage:active {
+      cursor: grabbing;
+    }
+
+    #toothpick-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .toothpick3d-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Monochrome GitHub Language Breakdown Bar */
+    .lang-bar-card {
+      margin-bottom: 1.25rem;
+      padding: 1.35rem 1.6rem;
+      display: none;
+    }
+
+    .lang-bar-card.is-ready {
+      display: block;
+    }
+
+    .lang-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .lang-bar-track {
+      display: flex;
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+      background: var(--bg);
+      margin-bottom: 0.9rem;
+    }
+
+    .lang-bar-seg {
+      height: 100%;
+      background: var(--text);
+      transition: width 0.8s var(--ease-out-expo);
+    }
+
+    .lang-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .lang-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lang-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--text);
+    }
+
+    /* Gravity Collapse HUD & Active Drag State */
+    body.is-gravity-collapsed {
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .gravity-body {
+      cursor: grab !important;
+      touch-action: none !important;
+      transition: none !important;
+      will-change: transform;
+    }
+
+    .gravity-body:active {
+      cursor: grabbing !important;
+    }
+
+    .gravity-hud {
+      position: fixed;
+      left: 1.25rem;
+      bottom: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem 0.55rem 0.95rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      z-index: 9200;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .gravity-hud.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
     /* GitHub Works Grid */
     .repos-grid {
       display: grid;
@@ -2301,14 +2547,15 @@
             <div class="term-chips" aria-label="クイックコマンド">
               <button type="button" class="term-chip" data-cmd="help">help</button>
               <button type="button" class="term-chip" data-cmd="origo">origo</button>
-              <button type="button" class="term-chip" data-cmd="links">links</button>
-              <button type="button" class="term-chip" data-cmd="theme">theme</button>
               <button type="button" class="term-chip" data-cmd="storm 300">storm 300</button>
+              <button type="button" class="term-chip" data-cmd="gravity">gravity</button>
+              <button type="button" class="term-chip" data-cmd="bench">bench</button>
+              <button type="button" class="term-chip" data-cmd="million">million</button>
               <button type="button" class="term-chip" data-cmd="clear">clear</button>
             </div>
             <form class="term-form" id="term-form" autocomplete="off">
               <span class="term-prompt" aria-hidden="true">$</span>
-              <input type="text" class="term-input" id="term-input" placeholder="コマンドを入力 (例: help, storm 500, origo)..."
+              <input type="text" class="term-input" id="term-input" placeholder="コマンドを入力 (例: gravity, bench, million, help)..."
                 aria-label="ターミナルコマンド入力">
             </form>
           </div>
@@ -2371,11 +2618,79 @@
       </div>
     </section>
 
-    <!-- 03 / GITHUB WORKS -->
+    <!-- 03 / GITHUB WORKS & FLAGSHIP -->
     <section id="works">
       <div class="section-head" data-reveal>
-        <h2 class="section-title">Latest Works</h2>
-        <span class="section-index">03 / GITHUB LIVE FEED</span>
+        <h2 class="section-title">Works &amp; Lab</h2>
+        <span class="section-index">03 / FLAGSHIP &amp; GITHUB LIVE</span>
+      </div>
+
+      <!-- Flagship Showcase: Origo + Interactive 3D Wireframe Toothpick -->
+      <div class="bento-grid flagship-grid">
+        <article class="bento-card span-7 flagship-card" data-reveal style="--delay: 0">
+          <div>
+            <div class="card-kicker">03.A — FLAGSHIP PROJECT</div>
+            <div class="flagship-head">
+              <div class="flagship-logo" aria-hidden="true">
+                <svg viewBox="0 0 180 180" fill="none">
+                  <circle cx="90" cy="90" r="78" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.22" />
+                  <circle cx="90" cy="90" r="65" stroke="currentColor" stroke-width="2" stroke-opacity="0.4" />
+                  <circle cx="90" cy="90" r="50" stroke="currentColor" stroke-width="14" />
+                  <circle cx="90" cy="90" r="31" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.65" />
+                  <circle cx="90" cy="90" r="20" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.45" />
+                  <circle cx="90" cy="90" r="11" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="flagship-title">Origo</h3>
+                <div class="flagship-sub">
+                  <span class="brand-dot" aria-hidden="true"></span>
+                  <span>LIVE BETA · SELF-BUILT SNS</span>
+                </div>
+              </div>
+            </div>
+            <p class="flagship-desc">
+              個人開発で作っているオリジナルSNS。Vercel の高速エッジ配信と Supabase のデータベース・認証・リアルタイム機能を組み合わせて開発中。
+            </p>
+            <div class="flagship-tags">
+              <span class="flagship-tag">Vercel</span>
+              <span class="flagship-tag">Supabase</span>
+              <span class="flagship-tag">Realtime</span>
+              <span class="flagship-tag">Auth</span>
+              <span class="flagship-tag">Indie SNS</span>
+            </div>
+          </div>
+
+          <div class="flagship-foot">
+            <span class="flagship-url">origo-sns.vercel.app</span>
+            <a href="https://origo-sns.vercel.app/profile/8mykg" target="_blank" rel="noopener noreferrer"
+              class="cta-primary" style="padding: 0.62rem 1.25rem; font-size: 0.78rem;">
+              <span>LAUNCH ORIGO</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <aside class="bento-card span-5 toothpick3d-card" data-reveal style="--delay: 1">
+          <div class="card-kicker" style="margin-bottom:0.4rem">03.B — 3D WIREFRAME ARTIFACT</div>
+          <div class="toothpick3d-stage" id="toothpick3d-stage" title="ドラッグで360°回転 / ダブルクリックで加速">
+            <canvas id="toothpick-3d-canvas" aria-label="ドラッグで回転できる3Dワイヤーフレームつまよーじ"></canvas>
+          </div>
+          <div class="toothpick3d-meta">
+            <span id="toothpick3d-coords">ROT X: 00° · Y: 00°</span>
+            <span>DRAG 360°</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Monochrome GitHub Language Breakdown Bar -->
+      <div class="bento-card lang-bar-card" id="lang-bar-card" data-reveal>
+        <div class="lang-bar-head">
+          <span>GITHUB LANGUAGE DISTRIBUTION</span>
+          <span id="lang-bar-total">-- REPOS ANALYZED</span>
+        </div>
+        <div class="lang-bar-track" id="lang-bar-track"></div>
+        <div class="lang-legend" id="lang-legend"></div>
       </div>
 
       <div class="repos-grid" id="repos-grid">
@@ -2575,6 +2890,10 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="gravity-hud" id="gravity-hud" aria-live="off">
+    <span>GRAVITY COLLAPSED · DRAG &amp; THROW</span>
+    <button type="button" class="storm-hud-stop" id="gravity-reset-btn">RESET [R]</button>
+  </div>
   <div class="storm-hud" id="storm-hud" aria-live="off">
     <span id="storm-hud-text"></span>
     <button type="button" class="storm-hud-stop" id="storm-hud-stop">STOP [ESC]</button>
@@ -3336,7 +3655,7 @@
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
         glState = {
-          gl, prog, vao, instBuf, instData,
+          gl, prog, vao, quadBuf, instBuf, instData, tex, compile, fsSrc,
           uRes: gl.getUniformLocation(prog, 'u_res'),
           x: new Float32Array(GL_MAX),
           y: new Float32Array(GL_MAX),
@@ -3349,6 +3668,167 @@
           bounce: new Uint8Array(GL_MAX)
         };
         return glState;
+      };
+
+      /* --------------------------------------------------
+         1,000,000-Instance Pure-GPU Vertex Shader Engine
+         Zero CPU physics loop · Zero per-frame buffer upload!
+      -------------------------------------------------- */
+      const MILLION_MAX = 1000000;
+      let millionState = null;
+      let millionRunning = false;
+      let millionCount = 0;
+      let millionStart = 0;
+
+      const initMillionShader = () => {
+        if (millionState) return millionState;
+        const st = initWebGL2Engine();
+        if (!st) return null;
+        const { gl, quadBuf, compile, fsSrc } = st;
+
+        const vsMillion = `#version 300 es
+          precision highp float;
+          layout(location = 0) in vec2 a_quad;
+          layout(location = 1) in vec4 a_seed; // uX (0..1), phase (0..1), driftX (-1..1), speed (0.4..1.8)
+          layout(location = 2) in vec4 a_meta; // rot0, vrot, size, bounceAmp
+          uniform vec2 u_res;
+          uniform float u_time;
+          uniform vec3 u_mouse; // mx, my, active
+          out vec2 v_uv;
+          void main() {
+            float t = u_time * a_seed.w + a_seed.y * 6.0;
+            float cycle = fract(t * 0.24);
+            // Parabolic gravity fall with floor bounce feel
+            float fall = cycle * cycle * 1.15;
+            float px = fract(a_seed.x + a_seed.z * t * 0.08) * u_res.x;
+            float py = fall * (u_res.y + 80.0) - 40.0;
+
+            // GPU-side cursor vortex shockwave
+            if (u_mouse.z > 0.5) {
+              vec2 d = vec2(px, py) - u_mouse.xy;
+              float dist = length(d);
+              if (dist < 210.0 && dist > 1.0) {
+                float push = (1.0 - dist / 210.0);
+                vec2 dir = d / dist;
+                vec2 swirl = vec2(-dir.y, dir.x);
+                px += (dir.x * 110.0 + swirl.x * 55.0) * push * push;
+                py += (dir.y * 110.0 + swirl.y * 55.0) * push * push;
+              }
+            }
+
+            float rot = a_meta.x + u_time * a_meta.y;
+            float c = cos(rot);
+            float s = sin(rot);
+            vec2 p = a_quad * a_meta.z;
+            vec2 rp = vec2(p.x * c - p.y * s, p.x * s + p.y * c) + vec2(px, py);
+            vec2 ndc = (rp / u_res) * 2.0 - 1.0;
+            gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+            v_uv = a_quad + 0.5;
+          }
+        `;
+
+        const vs = compile(gl.VERTEX_SHADER, vsMillion);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return null;
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+        // Static seed buffers uploaded ONCE to VRAM (32 MB total for 1,000,000 instances)
+        const seedArr = new Float32Array(MILLION_MAX * 4);
+        const metaArr = new Float32Array(MILLION_MAX * 4);
+        for (let i = 0; i < MILLION_MAX; i++) {
+          const b = i * 4;
+          seedArr[b] = Math.random();
+          seedArr[b + 1] = Math.random();
+          seedArr[b + 2] = (Math.random() - 0.5) * 2.0;
+          seedArr[b + 3] = 0.55 + Math.random() * 1.35;
+
+          metaArr[b] = Math.random() * 6.283185;
+          metaArr[b + 1] = (Math.random() - 0.5) * 9.0;
+          metaArr[b + 2] = 14 + Math.random() * 24;
+          metaArr[b + 3] = Math.random();
+        }
+
+        const seedBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, seedArr, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(1);
+        gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+        gl.vertexAttribDivisor(1, 1);
+
+        const metaBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, metaBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, metaArr, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(2);
+        gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 0, 0);
+        gl.vertexAttribDivisor(2, 1);
+
+        millionState = {
+          gl, prog, vao,
+          uRes: gl.getUniformLocation(prog, 'u_res'),
+          uTime: gl.getUniformLocation(prog, 'u_time'),
+          uMouse: gl.getUniformLocation(prog, 'u_mouse')
+        };
+        return millionState;
+      };
+
+      const animateMillionShader = (now) => {
+        if (!millionRunning || !millionState || !glState) return;
+        const { gl, prog, vao, uRes, uTime, uMouse } = millionState;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const elapsed = (now - millionStart) * 0.001;
+
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.bindTexture(gl.TEXTURE_2D, glState.tex);
+        gl.useProgram(prog);
+        gl.uniform2f(uRes, w, h);
+        gl.uniform1f(uTime, elapsed);
+        gl.uniform3f(uMouse, vortexMouse.x, vortexMouse.y, vortexMouse.active ? 1.0 : 0.0);
+        gl.bindVertexArray(vao);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, millionCount);
+
+        glHudFrames++;
+        if (now - glHudLast >= 250) {
+          glHudFps = Math.round((glHudFrames * 1000) / (now - glHudLast));
+          glHudFrames = 0;
+          glHudLast = now;
+        }
+        if (stormHud && stormHudText) {
+          stormHudText.textContent = `GPU SHADER · ${millionCount.toLocaleString()} 本 · ${glHudFps} FPS`;
+          stormHud.classList.add('is-active');
+          stormHud.classList.toggle('is-hot', glHudFps < 45);
+        }
+
+        requestAnimationFrame(animateMillionShader);
+      };
+
+      const launchMillionShader = (requested = 1000000) => {
+        const target = Math.max(10000, Math.min(MILLION_MAX, Math.floor(Number(requested) || 1000000)));
+        stopToothpickStorm();
+        if (!initMillionShader()) {
+          showToast('WebGL2 非対応環境です');
+          return { engine: 'Unavailable', count: 0 };
+        }
+        millionCount = target;
+        millionRunning = true;
+        millionStart = performance.now();
+        glHudLast = millionStart;
+        glHudFrames = 0;
+        requestAnimationFrame(animateMillionShader);
+        return { engine: 'Pure GPU Vertex Shader', count: target };
       };
 
       const resizeBurst = () => {
@@ -3634,6 +4114,8 @@
         glLoopRecycle = false;
         glCount = 0;
         glRunning = false;
+        millionRunning = false;
+        millionCount = 0;
         if (glState) {
           glState.gl.viewport(0, 0, glCanvas.width, glCanvas.height);
           glState.gl.clearColor(0, 0, 0, 0);
@@ -3820,10 +4302,10 @@
         }
       };
 
-      // Secret cheat codes: "tumayouzi" (150) / "tumayouzigod" (2,500) / "tumayouzimelt" (50,000 WebGL2!)
+      // Secret cheat codes: "tumayouzi" / "tumayouzigod" / "tumayouzimelt" / "tumayouzi1m" (1,000,000 GPU!)
       let keyBuffer = '';
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && (glRunning || burstRunning) && !document.getElementById('cmd-modal')?.classList.contains('is-open')) {
+        if (e.key === 'Escape' && (glRunning || burstRunning || millionRunning) && !document.getElementById('cmd-modal')?.classList.contains('is-open')) {
           stopToothpickStorm();
           showToast('STORM STOPPED');
           return;
@@ -3831,7 +4313,11 @@
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
         if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
         keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-18);
-        if (keyBuffer.endsWith('tumayouzimelt')) {
+        if (keyBuffer.endsWith('tumayouzi1m')) {
+          keyBuffer = '';
+          launchMillionShader(1000000);
+          showToast('1,000,000 本 PURE GPU SHADER 解放!!');
+        } else if (keyBuffer.endsWith('tumayouzimelt')) {
           keyBuffer = '';
           launchMeltdown(50000);
           showToast('MELTDOWN: WebGL2 つまよーじ 50,000本!!');
@@ -3936,7 +4422,7 @@
           return;
         }
         if (cmd === 'help' || cmd === '?') {
-          appendTermLine('Available: <strong>whoami</strong>, <strong>stack</strong>, <strong>origo</strong>, <strong>links</strong>, <strong>theme</strong>, <strong>storm [本数]</strong>, <strong>bench</strong>, <strong>stop</strong>, <strong>boot</strong>, <strong>clear</strong> <span style="opacity:0.6">(※裏コマンド: gpu / meltdown [本数])</span>');
+          appendTermLine('Available: <strong>whoami</strong>, <strong>stack</strong>, <strong>origo</strong>, <strong>links</strong>, <strong>theme</strong>, <strong>gravity</strong>, <strong>reset</strong>, <strong>storm [本数]</strong>, <strong>bench</strong>, <strong>million</strong>, <strong>stop</strong>, <strong>boot</strong>, <strong>clear</strong>');
           return;
         }
         if (cmd === 'whoami') {
@@ -3967,6 +4453,16 @@
           showToast('STORM STOPPED');
           return;
         }
+        if (cmd === 'gravity' || cmd === 'collapse' || cmd === 'break') {
+          appendTermLine('<strong>[GRAVITY ENGINE]</strong> ページ重力を解放！カードをマウスで掴んで投げられます（<strong>R</strong> キーまたは <strong>reset</strong> で復元）');
+          setTimeout(() => startGravityCollapse(), 60);
+          return;
+        }
+        if (cmd === 'reset' || cmd === 'restore') {
+          resetGravityCollapse();
+          appendTermLine('Gravity restored. All blocks returned to monolith grid.');
+          return;
+        }
         if (cmd === 'bench' || cmd === 'benchmark') {
           const ok = startGpuBenchmark(({ peak, finalFps, rank }) => {
             appendTermLine(`<strong>[BENCHMARK RESULT]</strong> 最大同時描画: <strong>${peak.toLocaleString()} 本</strong> · 終端FPS: <strong>${finalFps}</strong> · 判定: <strong>${rank}</strong>`);
@@ -3977,12 +4473,26 @@
           return;
         }
         const parts = cmd.split(/\s+/);
+        if (parts[0] === 'million' || parts[0] === '1m' || (parts[0] === 'gpu' && parts[1] === 'million')) {
+          const numArg = parts.slice(1).find((p) => /^\d+$/.test(p));
+          const req = numArg ? parseInt(numArg, 10) : 1000000;
+          const res = launchMillionShader(req);
+          showToast(`PURE GPU: ${res.count.toLocaleString()}本 同時描画!!`);
+          appendTermLine(`<strong>[${res.engine}]</strong> 物理演算を100% GPU頂点シェーダーへ完全移行 → <strong>${res.count.toLocaleString()}本</strong> を1ドローコールで並列描画中!! (<strong>ESC</strong> で停止)`);
+          return;
+        }
         if (parts[0] === 'meltdown' || parts[0] === 'nuke' || (parts[0] === 'gpu' && parts[1] === 'max')) {
           const numArg = parts.slice(1).find((p) => /^\d+$/.test(p));
           const req = numArg ? parseInt(numArg, 10) : 50000;
-          const res = launchMeltdown(req);
-          showToast(`MELTDOWN: ${res.count.toLocaleString()}本 (${res.engine})!!`);
-          appendTermLine(`<strong>[MELTDOWN · ${res.engine}]</strong> つまよーじ <strong>${res.count.toLocaleString()}本</strong> 同時展開!! マウスでかき混ぜられます (最大 300,000本 / <strong>ESC</strong> で停止)`);
+          if (req > 300000) {
+            const res = launchMillionShader(req);
+            showToast(`PURE GPU: ${res.count.toLocaleString()}本 解放!!`);
+            appendTermLine(`<strong>[${res.engine}]</strong> 300,000本超え → 100万本対応シェーダーへ自動切替: <strong>${res.count.toLocaleString()}本</strong> 展開!!`);
+          } else {
+            const res = launchMeltdown(req);
+            showToast(`MELTDOWN: ${res.count.toLocaleString()}本 (${res.engine})!!`);
+            appendTermLine(`<strong>[MELTDOWN · ${res.engine}]</strong> つまよーじ <strong>${res.count.toLocaleString()}本</strong> 同時展開!! マウスでかき混ぜられます (最大 1,000,000本 / <strong>ESC</strong> で停止)`);
+          }
           return;
         }
         if (cmd === 'overdrive' || cmd === 'gpu' || cmd === 'apocalypse') {
@@ -3997,7 +4507,11 @@
           const numArg = parts.slice(1).find((p) => /^\d+$/.test(p));
           const requested = numArg ? parseInt(numArg, 10) : (hasMelt ? 50000 : hasOverdriveFlag ? 10000 : 150);
 
-          if (hasMelt || requested > 5000) {
+          if (requested > 300000) {
+            const res = launchMillionShader(requested);
+            showToast(`PURE GPU: ${res.count.toLocaleString()}本 解放!!`);
+            appendTermLine(`<strong>[${res.engine}]</strong> 300,000本超え → 100万本シェーダーへ自動切替: <strong>${res.count.toLocaleString()}本</strong> 展開!!`);
+          } else if (hasMelt || requested > 5000) {
             const res = launchMeltdown(requested);
             showToast(`WEBGL2 MELTDOWN: ${res.count.toLocaleString()}本!!`);
             appendTermLine(`<strong>[WEBGL2 ENGINE]</strong> 5,000本超えを検知 → GPUインスタンシング切替: <strong>${res.count.toLocaleString()}本</strong> 展開!! (最大 300,000本)`);
@@ -4075,6 +4589,13 @@
         { label: 'Toothpick Storm — OVERDRIVE (25,000)', sub: 'Secret · WebGL2', keys: 'overdrive gpu god 25000 max storm つまよーじ', run: () => {
           launchMeltdown(25000);
           showToast('OVERDRIVE: WebGL2 つまよーじ 25,000本!!');
+        }},
+        { label: 'Gravity Collapse (Grab & Throw Cards!)', sub: 'Physics · Chaos', keys: 'gravity collapse physics break throw 重力 崩壊', run: () => {
+          startGravityCollapse();
+        }},
+        { label: '1,000,000 Toothpicks (Pure GPU Shader)', sub: 'Extreme · 1M', keys: 'million 1m 1000000 gpu shader extreme 100万', run: () => {
+          launchMillionShader(1000000);
+          showToast('1,000,000 本 PURE GPU SHADER 解放!!');
         }},
         { label: 'Toothpick MELTDOWN (100,000 · WebGL2)', sub: 'GPU Stress', keys: 'meltdown nuke 100000 webgl gpu つまよーじ', run: () => {
           launchMeltdown(100000);
@@ -4251,6 +4772,43 @@
           const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
           if (statStars) statStars.textContent = String(totalStars);
 
+          // Render Monochrome GitHub Language Distribution Bar
+          const langCard = document.getElementById('lang-bar-card');
+          const langTrack = document.getElementById('lang-bar-track');
+          const langLegend = document.getElementById('lang-legend');
+          const langTotal = document.getElementById('lang-bar-total');
+          if (langCard && langTrack && langLegend) {
+            const counts = {};
+            let analyzed = 0;
+            repos.forEach((r) => {
+              if (r.language) {
+                counts[r.language] = (counts[r.language] || 0) + 1;
+                analyzed++;
+              }
+            });
+            const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            if (entries.length > 0 && analyzed > 0) {
+              const top = entries.slice(0, 5);
+              const otherCount = entries.slice(5).reduce((s, [, c]) => s + c, 0);
+              if (otherCount > 0) top.push(['Other', otherCount]);
+              const shades = [1, 0.72, 0.48, 0.3, 0.18, 0.1];
+
+              langTrack.innerHTML = top.map(([, c], idx) => {
+                const pct = (c / analyzed) * 100;
+                return `<span class="lang-bar-seg" style="width:${pct.toFixed(1)}%;opacity:${shades[idx] ?? 0.12}"></span>`;
+              }).join('');
+
+              langLegend.innerHTML = top.map(([name, c], idx) => {
+                const pct = Math.round((c / analyzed) * 100);
+                return `<span class="lang-legend-item"><span class="lang-swatch" style="opacity:${shades[idx] ?? 0.12}"></span>${escapeHTML(name)} ${pct}%</span>`;
+              }).join('');
+
+              if (langTotal) langTotal.textContent = `${analyzed} REPOS ANALYZED`;
+              langCard.classList.add('is-ready');
+              observeReveals(langCard.parentElement);
+            }
+          }
+
           const nonForks = repos.filter((r) => !r.fork);
           const list = (nonForks.length > 0 ? nonForks : repos).slice(0, 6);
 
@@ -4289,6 +4847,475 @@
           observeReveals(reposGrid);
         })
         .catch(renderFallbackRepo);
+
+      /* ==================================================
+         13. INTERACTIVE 3D WIREFRAME TOOTHPICK ARTIFACT
+             Pure 3D projection math · Zero dependencies
+      ================================================== */
+      const tpCanvas = document.getElementById('toothpick-3d-canvas');
+      const tpStage = document.getElementById('toothpick3d-stage');
+      const tpCoords = document.getElementById('toothpick3d-coords');
+
+      if (tpCanvas && tpStage) {
+        const tctx = tpCanvas.getContext('2d');
+        // Japanese toothpick axial profile [z (-1..+1), radius] with tip + double carved grooves
+        const profile = [
+          [-1.02, 0.00],
+          [-0.78, 0.09],
+          [-0.50, 0.115],
+          [0.00, 0.12],
+          [0.54, 0.12],
+          [0.64, 0.072],
+          [0.71, 0.118],
+          [0.78, 0.068],
+          [0.85, 0.115],
+          [0.95, 0.10],
+          [1.00, 0.05]
+        ];
+        const segs = 10;
+        const verts = [];
+        const edges = [];
+
+        for (let r = 0; r < profile.length; r++) {
+          const [z, rad] = profile[r];
+          for (let s = 0; s < segs; s++) {
+            const a = (s / segs) * Math.PI * 2;
+            verts.push([Math.cos(a) * rad, Math.sin(a) * rad, z]);
+            const cur = r * segs + s;
+            const nextS = r * segs + ((s + 1) % segs);
+            if (rad > 0.001) edges.push([cur, nextS]);
+            if (r < profile.length - 1) {
+              edges.push([cur, (r + 1) * segs + s]);
+            }
+          }
+        }
+
+        let rx = 0.55;
+        let ry = 0.72;
+        let vrx = 0.004;
+        let vry = 0.014;
+        let dragging = false;
+        let lastPx = 0;
+        let lastPy = 0;
+        let tpVisible = true;
+        let tw = 0;
+        let th = 0;
+
+        const resize3D = () => {
+          const rect = tpStage.getBoundingClientRect();
+          tw = Math.max(120, rect.width);
+          th = Math.max(120, rect.height);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          tpCanvas.width = Math.floor(tw * dpr);
+          tpCanvas.height = Math.floor(th * dpr);
+          tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize3D();
+        window.addEventListener('resize', resize3D);
+
+        tpStage.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+          tpStage.setPointerCapture(e.pointerId);
+        });
+        tpStage.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastPx;
+          const dy = e.clientY - lastPy;
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+          ry += dx * 0.012;
+          rx += dy * 0.012;
+          vry = dx * 0.0045;
+          vrx = dy * 0.0045;
+        });
+        const stopDrag3D = () => { dragging = false; };
+        tpStage.addEventListener('pointerup', stopDrag3D);
+        tpStage.addEventListener('pointercancel', stopDrag3D);
+        tpStage.addEventListener('dblclick', () => {
+          vry += 0.24;
+          vrx += 0.09;
+        });
+
+        new IntersectionObserver((entries) => {
+          tpVisible = entries[0].isIntersecting;
+        }, { threshold: 0.01 }).observe(tpStage);
+
+        const render3D = () => {
+          requestAnimationFrame(render3D);
+          if (!tpVisible) return;
+
+          if (!dragging) {
+            rx += vrx;
+            ry += vry;
+            vrx += (0.003 - vrx) * 0.03;
+            vry += (0.012 - vry) * 0.03;
+          }
+
+          tctx.clearRect(0, 0, tw, th);
+          const isLight = getCurrentTheme() === 'light';
+          const rgb = isLight ? '0, 0, 0' : '255, 255, 255';
+          const cx = tw * 0.5;
+          const cy = th * 0.5;
+          const scale = Math.min(tw, th) * 0.44;
+          const fov = 3.1;
+
+          const cosX = Math.cos(rx), sinX = Math.sin(rx);
+          const cosY = Math.cos(ry), sinY = Math.sin(ry);
+
+          const proj = new Array(verts.length);
+          for (let i = 0; i < verts.length; i++) {
+            const [vx, vy, vz] = verts[i];
+            // Rotate Y then X
+            const x1 = vx * cosY - vz * sinY;
+            const z1 = vx * sinY + vz * cosY;
+            const y2 = vy * cosX - z1 * sinX;
+            const z2 = vy * sinX + z1 * cosX;
+            const k = fov / (fov + z2 + 1.2);
+            proj[i] = [cx + x1 * scale * k, cy + y2 * scale * k, z2];
+          }
+
+          tctx.lineWidth = 1;
+          for (let i = 0; i < edges.length; i++) {
+            const [a, b] = edges[i];
+            const pa = proj[a];
+            const pb = proj[b];
+            const depth = (pa[2] + pb[2]) * 0.5;
+            const alpha = Math.max(0.1, Math.min(0.92, 0.58 - depth * 0.34));
+            tctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(2)})`;
+            tctx.beginPath();
+            tctx.moveTo(pa[0], pa[1]);
+            tctx.lineTo(pb[0], pb[1]);
+            tctx.stroke();
+          }
+
+          if (tpCoords) {
+            const degX = ((Math.round((rx * 180) / Math.PI) % 360) + 360) % 360;
+            const degY = ((Math.round((ry * 180) / Math.PI) % 360) + 360) % 360;
+            tpCoords.textContent = `ROT X: ${String(degX).padStart(3, '0')}° · Y: ${String(degY).padStart(3, '0')}°`;
+          }
+        };
+        requestAnimationFrame(render3D);
+      }
+
+      /* ==================================================
+         14. PAGE GRAVITY COLLAPSE ENGINE (GRAB & THROW!)
+             Rotation-aware bounds · Zero jitter · Exact reset
+      ================================================== */
+      const gravityHud = document.getElementById('gravity-hud');
+      const gravityResetBtn = document.getElementById('gravity-reset-btn');
+      const mainEl = document.querySelector('main');
+      let gravityActive = false;
+      let gravityBodies = [];
+      let gravityRaf = null;
+      let draggedBody = null;
+      let dragOffsetX = 0;
+      let dragOffsetY = 0;
+      let lastDragX = 0;
+      let lastDragY = 0;
+      let gravityTopZ = 6600;
+      let savedScrollY = 0;
+      let savedMainMinHeight = '';
+
+      const resetGravityCollapse = () => {
+        if (!gravityActive) return;
+        gravityActive = false;
+        cancelAnimationFrame(gravityRaf);
+        draggedBody = null;
+        document.body.classList.remove('is-gravity-collapsed');
+        if (gravityHud) gravityHud.classList.remove('is-active');
+
+        gravityBodies.forEach((b) => {
+          b.el.classList.remove('gravity-body');
+          if (b.origStyle) b.el.setAttribute('style', b.origStyle);
+          else b.el.removeAttribute('style');
+          b.el.removeEventListener('pointerdown', b.onDown);
+          b.el.removeEventListener('click', b.blockClick, true);
+        });
+        gravityBodies = [];
+
+        if (mainEl) mainEl.style.minHeight = savedMainMinHeight;
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+        showToast('GRAVITY RESTORED');
+      };
+
+      const startGravityCollapse = () => {
+        if (gravityActive) {
+          showToast('既に重力崩壊中です (R で復元)');
+          return;
+        }
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+
+        const vh = window.innerHeight;
+        savedScrollY = window.scrollY;
+        savedMainMinHeight = mainEl ? mainEl.style.minHeight : '';
+
+        // Collect elements currently visible in the viewport (no nested duplicates)
+        const candidates = Array.from(document.querySelectorAll(
+          '.topbar, .avatar-stage, .hero-title, .hero-tagline, .hero-actions, .section-head, .bento-card'
+        )).filter((el) => {
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
+          const rect = el.getBoundingClientRect();
+          return rect.width > 24 && rect.height > 24 && rect.bottom > 12 && rect.top < vh - 12;
+        }).slice(0, 14);
+
+        if (candidates.length === 0) return;
+
+        // Snapshot all rects BEFORE mutating any layout styles
+        const snapshots = candidates.map((el) => ({
+          el,
+          rect: el.getBoundingClientRect(),
+          origStyle: el.getAttribute('style') || ''
+        }));
+
+        // Freeze main height so detaching cards never collapses document height or jumps scrollY
+        if (mainEl) {
+          mainEl.style.minHeight = `${mainEl.offsetHeight}px`;
+        }
+
+        gravityActive = true;
+        gravityTopZ = 6600;
+        document.body.classList.add('is-gravity-collapsed');
+        if (gravityHud) gravityHud.classList.add('is-active');
+        showToast('GRAVITY COLLAPSED!! カードを掴んで投げられます');
+
+        gravityBodies = snapshots.map(({ el, rect, origStyle }) => {
+          const body = {
+            el,
+            origStyle,
+            cx: rect.left + rect.width * 0.5,
+            cy: rect.top + rect.height * 0.5,
+            w: rect.width,
+            h: rect.height,
+            vx: (Math.random() - 0.5) * 6,
+            vy: -1.5 - Math.random() * 4,
+            rot: 0,
+            vrot: (Math.random() - 0.5) * 0.045,
+            blockClick: (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+            },
+            onDown: null
+          };
+
+          body.onDown = (ev) => {
+            if (!gravityActive) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            draggedBody = body;
+            dragOffsetX = ev.clientX - body.cx;
+            dragOffsetY = ev.clientY - body.cy;
+            lastDragX = ev.clientX;
+            lastDragY = ev.clientY;
+            body.vx = 0;
+            body.vy = 0;
+            body.vrot = 0;
+            body.el.style.zIndex = String(++gravityTopZ);
+          };
+
+          el.classList.add('gravity-body', 'is-visible');
+          el.style.position = 'fixed';
+          el.style.left = '0px';
+          el.style.top = '0px';
+          el.style.right = 'auto';
+          el.style.bottom = 'auto';
+          el.style.width = `${rect.width}px`;
+          el.style.height = `${rect.height}px`;
+          el.style.margin = '0';
+          el.style.opacity = '1';
+          el.style.filter = 'none';
+          el.style.transformOrigin = 'center center';
+          el.style.zIndex = String(++gravityTopZ);
+          el.style.transform = `translate3d(${(body.cx - body.w * 0.5).toFixed(1)}px, ${(body.cy - body.h * 0.5).toFixed(1)}px, 0)`;
+
+          el.addEventListener('pointerdown', body.onDown);
+          el.addEventListener('click', body.blockClick, true);
+          return body;
+        });
+
+        const getHalfExtents = (b) => {
+          const c = Math.abs(Math.cos(b.rot));
+          const s = Math.abs(Math.sin(b.rot));
+          return {
+            hw: (c * b.w + s * b.h) * 0.5,
+            hh: (s * b.w + c * b.h) * 0.5
+          };
+        };
+
+        const clampToViewport = (b, cw, ch, applyBounce) => {
+          const { hw, hh } = getHalfExtents(b);
+          const minX = Math.min(hw, cw * 0.5);
+          const maxX = Math.max(cw - hw, cw * 0.5);
+          const minY = Math.min(hh, ch * 0.5);
+          const maxY = Math.max(ch - hh, ch * 0.5);
+
+          if (b.cy > maxY) {
+            b.cy = maxY;
+            if (applyBounce) {
+              if (Math.abs(b.vy) < 1.6) b.vy = 0;
+              else b.vy *= -0.42;
+              b.vx *= 0.82;
+              b.vrot *= 0.68;
+              // Gently settle angle toward horizontal when resting on floor
+              b.rot *= 0.94;
+            }
+          } else if (b.cy < minY) {
+            b.cy = minY;
+            if (applyBounce && b.vy < 0) b.vy *= -0.4;
+          }
+
+          if (b.cx < minX) {
+            b.cx = minX;
+            if (applyBounce && b.vx < 0) {
+              b.vx *= -0.52;
+              b.vrot *= 0.75;
+            }
+          } else if (b.cx > maxX) {
+            b.cx = maxX;
+            if (applyBounce && b.vx > 0) {
+              b.vx *= -0.52;
+              b.vrot *= 0.75;
+            }
+          }
+        };
+
+        const stepGravity = () => {
+          if (!gravityActive) return;
+          const cw = window.innerWidth;
+          const ch = window.innerHeight;
+
+          // 1. Integrate gravity & velocity
+          for (let i = 0; i < gravityBodies.length; i++) {
+            const b = gravityBodies[i];
+            if (b === draggedBody) continue;
+
+            b.vy = Math.min(28, b.vy + 0.58);
+            b.vx *= 0.995;
+            b.vrot *= 0.965;
+            if (Math.abs(b.vx) < 0.08) b.vx = 0;
+            if (Math.abs(b.vrot) < 0.0015) b.vrot = 0;
+
+            b.cx += b.vx;
+            b.cy += b.vy;
+            b.rot += b.vrot;
+            // Keep tilt playful yet readable (max ±35°)
+            if (b.rot > 0.62) { b.rot = 0.62; b.vrot *= -0.3; }
+            if (b.rot < -0.62) { b.rot = -0.62; b.vrot *= -0.3; }
+
+            clampToViewport(b, cw, ch, true);
+          }
+
+          // 2. Soft body-to-body stacking solver (2 iterations)
+          for (let iter = 0; iter < 2; iter++) {
+            for (let i = 0; i < gravityBodies.length; i++) {
+              for (let j = i + 1; j < gravityBodies.length; j++) {
+                const a = gravityBodies[i];
+                const b = gravityBodies[j];
+                const ea = getHalfExtents(a);
+                const eb = getHalfExtents(b);
+                const dx = b.cx - a.cx;
+                const dy = b.cy - a.cy;
+                const ox = (ea.hw + eb.hw) - Math.abs(dx);
+                const oy = (ea.hh + eb.hh) - Math.abs(dy);
+
+                if (ox > 0 && oy > 0) {
+                  if (oy < ox) {
+                    const sign = dy >= 0 ? 1 : -1;
+                    const sep = oy * 0.42;
+                    if (a !== draggedBody && b !== draggedBody) {
+                      // Push upper body up more than lower body down so piles stay on floor
+                      if (sign > 0) {
+                        a.cy -= sep * 0.82;
+                        b.cy += sep * 0.18;
+                        if (a.vy > 0) a.vy *= 0.6;
+                      } else {
+                        b.cy -= sep * 0.82;
+                        a.cy += sep * 0.18;
+                        if (b.vy > 0) b.vy *= 0.6;
+                      }
+                      a.vx *= 0.92;
+                      b.vx *= 0.92;
+                      a.vrot *= 0.85;
+                      b.vrot *= 0.85;
+                    } else if (a !== draggedBody) {
+                      a.cy -= sign * sep;
+                    } else if (b !== draggedBody) {
+                      b.cy += sign * sep;
+                    }
+                  } else {
+                    const sign = dx >= 0 ? 1 : -1;
+                    const sep = ox * 0.24;
+                    if (a !== draggedBody) {
+                      a.cx -= sign * sep;
+                      a.vx -= sign * 0.28;
+                    }
+                    if (b !== draggedBody) {
+                      b.cx += sign * sep;
+                      b.vx += sign * 0.28;
+                    }
+                  }
+                }
+              }
+            }
+
+            // 3. Re-clamp to viewport AFTER collision separation so nothing ever sinks below floor
+            for (let i = 0; i < gravityBodies.length; i++) {
+              const b = gravityBodies[i];
+              if (b !== draggedBody) clampToViewport(b, cw, ch, false);
+            }
+          }
+
+          // 4. Commit transforms
+          for (let i = 0; i < gravityBodies.length; i++) {
+            const b = gravityBodies[i];
+            const left = b.cx - b.w * 0.5;
+            const top = b.cy - b.h * 0.5;
+            b.el.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0) rotate(${b.rot.toFixed(3)}rad)`;
+          }
+
+          gravityRaf = requestAnimationFrame(stepGravity);
+        };
+
+        gravityRaf = requestAnimationFrame(stepGravity);
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        if (!gravityActive || !draggedBody) return;
+        const dx = e.clientX - lastDragX;
+        const dy = e.clientY - lastDragY;
+        lastDragX = e.clientX;
+        lastDragY = e.clientY;
+        draggedBody.cx = e.clientX - dragOffsetX;
+        draggedBody.cy = e.clientY - dragOffsetY;
+        draggedBody.vx = Math.max(-30, Math.min(30, dx * 0.85));
+        draggedBody.vy = Math.max(-30, Math.min(30, dy * 0.85));
+        const targetRot = Math.max(-0.35, Math.min(0.35, dx * 0.014));
+        draggedBody.rot += (targetRot - draggedBody.rot) * 0.25;
+        draggedBody.vrot = Math.max(-0.08, Math.min(0.08, dx * 0.0025));
+      });
+
+      const releaseGravityDrag = () => {
+        if (!draggedBody) return;
+        draggedBody = null;
+      };
+      window.addEventListener('pointerup', releaseGravityDrag);
+      window.addEventListener('pointercancel', releaseGravityDrag);
+
+      if (gravityResetBtn) {
+        gravityResetBtn.addEventListener('click', resetGravityCollapse);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (!gravityActive) return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'Escape' || e.key === 'r' || e.key === 'R') {
+          resetGravityCollapse();
+        }
+      });
     })();
   </script>
 </body>
