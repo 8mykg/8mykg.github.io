@@ -1593,6 +1593,7 @@
       cursor: grab !important;
       touch-action: none !important;
       transition: none !important;
+      animation: none !important;
       will-change: transform;
     }
 
@@ -1880,7 +1881,8 @@
       letter-spacing: -0.05em;
       text-align: center;
       user-select: none;
-      opacity: 0.14;
+      color: var(--text);
+      opacity: 1;
     }
 
     .footer-bottom {
@@ -2083,16 +2085,96 @@
       z-index: 1;
       transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
       will-change: transform;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .boot-screen.is-closing .boot-shutter {
+      transition: transform 0.56s cubic-bezier(0.68, 0, 0.22, 1);
     }
 
     .boot-shutter-top {
       top: 0;
+      align-items: flex-end;
       border-bottom: 1px solid var(--border);
     }
 
     .boot-shutter-bottom {
       bottom: 0;
+      align-items: flex-start;
       border-top: 1px solid var(--border);
+    }
+
+    .boot-shutter-edge {
+      width: min(1120px, calc(100% - 2.5rem));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .boot-screen.is-closing .boot-shutter-edge {
+      opacity: 0.9;
+    }
+
+    .boot-screen.is-closing .boot-shutter-top {
+      border-bottom-color: var(--border-strong);
+    }
+
+    .boot-screen.is-closing .boot-shutter-bottom {
+      border-top-color: var(--border-strong);
+    }
+
+    .boot-reboot-banner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      z-index: 5;
+      padding: 0.42rem 1.05rem;
+      border-radius: 999px;
+      background: var(--inv-bg);
+      color: var(--inv-text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.22s var(--ease-out-expo);
+    }
+
+    .boot-screen.is-impact .boot-reboot-banner {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .boot-screen.is-impact .boot-seam {
+      opacity: 1;
+      transform: translateY(-50%) scaleX(1);
+    }
+
+    @keyframes shutter-impact-jolt {
+      0% { transform: translateY(0); }
+      25% { transform: translateY(4px); }
+      55% { transform: translateY(-2.5px); }
+      80% { transform: translateY(1px); }
+      100% { transform: translateY(0); }
+    }
+
+    .boot-screen.is-impact {
+      animation: shutter-impact-jolt 0.22s ease-out;
     }
 
     .boot-screen.is-opening .boot-shutter-top {
@@ -2117,6 +2199,347 @@
     .boot-screen.is-opening .boot-core {
       opacity: 0;
       transform: scale(0.94);
+    }
+
+    /* Architectural Corner HUDs + Ghost Counter + Scan Beam + Laser Seam */
+    .boot-grid-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.22;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
+      transition: opacity 0.3s ease;
+    }
+
+    .boot-scanbeam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 120px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent, var(--spotlight), transparent);
+      animation: boot-scan 1.6s linear infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    @keyframes boot-scan {
+      from { transform: translateY(-140px); }
+      to { transform: translateY(100vh); }
+    }
+
+    .boot-ghost-num {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(7.5rem, 28vw, 22rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      font-variant-numeric: tabular-nums;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border);
+      opacity: 0.55;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo);
+    }
+
+    .boot-corner {
+      position: absolute;
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: 0.45rem 0.65rem;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.3s ease;
+    }
+
+    .boot-corner::before,
+    .boot-corner::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--border-strong);
+      border-style: solid;
+    }
+
+    .boot-c-tl { top: 1.4rem; left: 1.4rem; }
+    .boot-c-tl::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+    .boot-c-tl::after { display: none; }
+
+    .boot-c-tr { top: 1.4rem; right: 1.4rem; text-align: right; }
+    .boot-c-tr::before { top: 0; right: 0; border-width: 1px 1px 0 0; }
+    .boot-c-tr::after { display: none; }
+
+    .boot-c-bl { bottom: 1.4rem; left: 1.4rem; }
+    .boot-c-bl::before { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+    .boot-c-bl::after { display: none; }
+
+    .boot-c-br { bottom: 1.4rem; right: 1.4rem; text-align: right; }
+    .boot-c-br::before { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+    .boot-c-br::after { display: none; }
+
+    .boot-screen.is-opening .boot-grid-bg,
+    .boot-screen.is-opening .boot-scanbeam,
+    .boot-screen.is-opening .boot-ghost-num,
+    .boot-screen.is-opening .boot-corner,
+    .boot-screen.is-closing .boot-core,
+    .boot-screen.is-closing .boot-grid-bg,
+    .boot-screen.is-closing .boot-scanbeam,
+    .boot-screen.is-closing .boot-ghost-num,
+    .boot-screen.is-closing .boot-corner {
+      opacity: 0;
+    }
+
+    /* Razor-thin center laser seam right before shutters part */
+    .boot-seam {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--text);
+      box-shadow: 0 0 24px var(--text);
+      transform: translateY(-50%) scaleX(0);
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.24s var(--ease-out-expo), opacity 0.2s ease;
+    }
+
+    .boot-screen.is-flash .boot-seam {
+      opacity: 1;
+      transform: translateY(-50%) scaleX(1);
+    }
+
+    .boot-screen.is-opening .boot-seam {
+      opacity: 0;
+    }
+
+    .boot-emblem-orbit {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+    }
+
+    .boot-emblem-orbit::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed var(--border-strong);
+      animation: spin-border 6s linear infinite;
+    }
+
+    .boot-emblem-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      border-top-color: var(--text);
+      animation: spin-border 2.2s linear infinite reverse;
+    }
+
+    .boot-screen.is-flash .boot-emblem {
+      border-color: var(--text);
+      transform: scale(1.08);
+    }
+
+    .boot-granted {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.26rem 0.75rem;
+      border-radius: 999px;
+      background: var(--inv-bg);
+      color: var(--inv-text);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px) scale(0.94);
+      transition: opacity 0.2s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .boot-screen.is-flash .boot-granted {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ========================================
+       NATIVE CSS SCROLL-DRIVEN ANIMATIONS
+       (120fps Compositor-Thread Scroll Sync)
+    ======================================== */
+    .section-head {
+      position: relative;
+    }
+
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes sd-scroll-bar {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+
+        .scroll-progress {
+          animation: sd-scroll-bar linear both;
+          animation-timeline: scroll(root);
+        }
+
+        @keyframes sd-hero-exit {
+          from {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0px);
+          }
+          to {
+            opacity: 0.08;
+            transform: translateY(-64px) scale(0.9);
+            filter: blur(4px);
+          }
+        }
+
+        .hero-inner {
+          animation: sd-hero-exit linear both;
+          animation-timeline: scroll(root);
+          animation-range: 0px 85vh;
+        }
+
+        @keyframes sd-ghost-drift {
+          from {
+            transform: translate(-50%, -50%) scale(1);
+            letter-spacing: -0.05em;
+          }
+          to {
+            transform: translate(-58%, -32%) scale(1.24);
+            letter-spacing: 0.08em;
+          }
+        }
+
+        .hero-ghost {
+          animation: sd-ghost-drift linear both;
+          animation-timeline: scroll(root);
+          animation-range: 0px 100vh;
+        }
+
+        @keyframes sd-section-title {
+          from {
+            opacity: 0.15;
+            transform: translateX(-28px);
+            letter-spacing: 0.08em;
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+            letter-spacing: -0.03em;
+          }
+        }
+
+        .section-title {
+          animation: sd-section-title linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 34%;
+        }
+
+        @keyframes sd-section-line {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+
+        .section-head::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -1px;
+          width: 100%;
+          height: 1px;
+          background: var(--text);
+          transform-origin: left center;
+          animation: sd-section-line linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 42%;
+          pointer-events: none;
+        }
+
+        @keyframes sd-card-float {
+          from {
+            opacity: 0;
+            transform: perspective(1100px) translateY(54px) rotateX(7deg) scale(0.95);
+            filter: blur(5px);
+          }
+          to {
+            opacity: 1;
+            transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1);
+            filter: blur(0px);
+          }
+        }
+
+        /* Scroll-linked 3D perspective glide for Bento cards */
+        .bento-card[data-reveal]:not(.gravity-body) {
+          opacity: 1;
+          transform: none;
+          filter: none;
+          animation: sd-card-float linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 26%;
+        }
+
+        @keyframes sd-marquee-shift {
+          from { transform: translateX(0); }
+          to { transform: translateX(-14%); }
+        }
+
+        .marquee-wrap {
+          overflow: hidden;
+        }
+
+        .marquee-wrap::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(90deg, var(--inv-bg) 0%, transparent 8%, transparent 92%, var(--inv-bg) 100%);
+        }
+
+        @keyframes sd-footer-zoom {
+          from {
+            opacity: 0.18;
+            transform: scale(0.86) translateY(28px);
+            letter-spacing: 0.1em;
+          }
+          to {
+            opacity: 1;
+            transform: scale(1.03) translateY(0);
+            letter-spacing: -0.05em;
+          }
+        }
+
+        .footer-wordmark {
+          animation: sd-footer-zoom linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 42%;
+        }
+      }
     }
 
     .boot-emblem {
@@ -2321,13 +2744,38 @@
 </head>
 
 <body id="top" class="is-booting">
-  <!-- Cinematic Boot Screen -->
+  <!-- Cinematic Boot Screen v2 -->
   <div class="boot-screen" id="boot-screen" role="dialog" aria-label="起動画面">
-    <div class="boot-shutter boot-shutter-top" aria-hidden="true"></div>
-    <div class="boot-shutter boot-shutter-bottom" aria-hidden="true"></div>
+    <div class="boot-shutter boot-shutter-top" aria-hidden="true">
+      <div class="boot-shutter-edge">
+        <span>// SYSTEM SHUTDOWN</span>
+        <span>▼ SEALING MONOLITH VIEWPORT ▼</span>
+        <span>REBOOT SEQ</span>
+      </div>
+    </div>
+    <div class="boot-shutter boot-shutter-bottom" aria-hidden="true">
+      <div class="boot-shutter-edge">
+        <span>FLUSH // BUFFER</span>
+        <span>▲ PREPARING COLD BOOT ▲</span>
+        <span>TUMAYOUZI_DEV</span>
+      </div>
+    </div>
+    <div class="boot-reboot-banner" aria-hidden="true">● REBOOTING KERNEL...</div>
+    <div class="boot-grid-bg" aria-hidden="true"></div>
+    <div class="boot-scanbeam" aria-hidden="true"></div>
+    <div class="boot-ghost-num" id="boot-ghost-num" aria-hidden="true">00</div>
+    <div class="boot-seam" aria-hidden="true"></div>
+
+    <div class="boot-corner boot-c-tl" aria-hidden="true">SYS // MONOLITH OS 2.6</div>
+    <div class="boot-corner boot-c-tr" id="boot-hw-readout" aria-hidden="true">GPU // PROBING...</div>
+    <div class="boot-corner boot-c-bl" aria-hidden="true">NODE // TOKYO · JST</div>
+    <div class="boot-corner boot-c-br" id="boot-status-corner" aria-hidden="true">STATE // BOOTING</div>
+
     <div class="boot-core">
-      <div class="boot-emblem">
-        <img src="makebead-256x256.png" alt="">
+      <div class="boot-emblem-orbit">
+        <div class="boot-emblem">
+          <img src="makebead-256x256.png" alt="">
+        </div>
       </div>
       <div class="boot-header">
         <span class="boot-id">TUMAYOUZI_DEV // BOOT</span>
@@ -2338,10 +2786,13 @@
       </div>
       <div class="boot-logs" id="boot-logs">
         <div class="boot-log-line">&gt; INIT // MONOLITH KERNEL v2.6</div>
-        <div class="boot-log-line">&gt; MOUNT // VERCEL + SUPABASE</div>
-        <div class="boot-log-line">&gt; LINK // 7 SNS NODES CONNECTED</div>
-        <div class="boot-log-line">&gt; READY // LAUNCHING PROFILE...</div>
+        <div class="boot-log-line" id="boot-log-hw">&gt; DETECT // VIEWPORT &amp; WEBGL2...</div>
+        <div class="boot-log-line">&gt; MOUNT // VERCEL EDGE + SUPABASE DB</div>
+        <div class="boot-log-line">&gt; LINK // ORIGO + 6 SNS GATEKEEPER NODES</div>
+        <div class="boot-log-line">&gt; VERIFY // PURE CODE IDENTITY ... OK</div>
+        <div class="boot-log-line">&gt; READY // LAUNCHING TUMAYOUZI_DEV</div>
       </div>
+      <div class="boot-granted">● ACCESS GRANTED // TUMAYOUZI_DEV</div>
       <div class="boot-skip">CLICK OR PRESS ANY KEY TO SKIP</div>
     </div>
   </div>
@@ -2383,7 +2834,6 @@
   <!-- Full-Viewport Interactive Hero -->
   <section class="hero" id="hero">
     <canvas id="kinetic-canvas" aria-hidden="true"></canvas>
-    <div class="hero-ghost" id="hero-ghost" aria-hidden="true">TUMAYOUZI</div>
 
     <div class="hero-inner">
       <div class="hero-eyebrow">
@@ -2421,33 +2871,6 @@
   </section>
 
   <!-- High-Contrast Infinite Marquee -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-group">
-        <span>HTML5 / CSS3</span><span class="marquee-sep">✦</span>
-        <span>JAVASCRIPT</span><span class="marquee-sep">✦</span>
-        <span>GITHUB</span><span class="marquee-sep">✦</span>
-        <span>VERCEL</span><span class="marquee-sep">✦</span>
-        <span>SUPABASE</span><span class="marquee-sep">✦</span>
-        <span>VIBES CODING</span><span class="marquee-sep">✦</span>
-        <span>ORIGO</span><span class="marquee-sep">✦</span>
-        <span>PURE CODE</span><span class="marquee-sep">✦</span>
-        <span>勢いとノリ</span><span class="marquee-sep">✦</span>
-      </div>
-      <div class="marquee-group">
-        <span>HTML5 / CSS3</span><span class="marquee-sep">✦</span>
-        <span>JAVASCRIPT</span><span class="marquee-sep">✦</span>
-        <span>GITHUB</span><span class="marquee-sep">✦</span>
-        <span>VERCEL</span><span class="marquee-sep">✦</span>
-        <span>SUPABASE</span><span class="marquee-sep">✦</span>
-        <span>VIBES CODING</span><span class="marquee-sep">✦</span>
-        <span>ORIGO</span><span class="marquee-sep">✦</span>
-        <span>PURE CODE</span><span class="marquee-sep">✦</span>
-        <span>勢いとノリ</span><span class="marquee-sep">✦</span>
-      </div>
-    </div>
-  </div>
-
   <main>
     <!-- 01 / ABOUT -->
     <section id="about">
@@ -2861,7 +3284,7 @@
 
   <footer>
     <div class="footer-inner">
-      <div class="footer-wordmark" data-reveal>TUMAYOUZI</div>
+      <div class="footer-wordmark" data-reveal>Tumayouzi</div>
       <div class="footer-bottom">
         <span>&copy; Copyright 2026 tumayouzi_Dev. All rights reserved.</span>
         <span class="kbd-hint"><kbd>D</kbd> invert · <kbd>⌘K</kbd> commands</span>
@@ -3106,6 +3529,7 @@
       const scrollProgress = document.getElementById('scroll-progress');
       const topbar = document.getElementById('topbar');
       const heroGhost = document.getElementById('hero-ghost');
+      const hasNativeScrollAnim = !reducedMotion && typeof CSS !== 'undefined' && CSS.supports('animation-timeline: view()');
       let scrollTicking = false;
 
       const onScroll = () => {
@@ -3113,13 +3537,16 @@
         scrollTicking = true;
         requestAnimationFrame(() => {
           const scrollY = window.scrollY;
-          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-          scrollProgress.style.transform = `scaleX(${progress})`;
           topbar.classList.toggle('is-scrolled', scrollY > 40);
 
-          if (!reducedMotion && heroGhost && scrollY < window.innerHeight * 1.4) {
-            heroGhost.style.transform = `translate(calc(-50% + ${scrollY * -0.18}px), calc(-50% + ${scrollY * 0.22}px))`;
+          if (!hasNativeScrollAnim) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+            scrollProgress.style.transform = `scaleX(${progress})`;
+
+            if (!reducedMotion && heroGhost && scrollY < window.innerHeight * 1.4) {
+              heroGhost.style.transform = `translate(calc(-50% + ${scrollY * -0.18}px), calc(-50% + ${scrollY * 0.22}px))`;
+            }
           }
           scrollTicking = false;
         });
@@ -3348,9 +3775,24 @@
 
       const bootScreen = document.getElementById('boot-screen');
       const bootPercent = document.getElementById('boot-percent');
+      const bootGhostNum = document.getElementById('boot-ghost-num');
       const bootBarFill = document.getElementById('boot-bar-fill');
+      const bootHwReadout = document.getElementById('boot-hw-readout');
+      const bootStatusCorner = document.getElementById('boot-status-corner');
+      const bootLogHw = document.getElementById('boot-log-hw');
       const bootLogLines = Array.from(document.querySelectorAll('#boot-logs .boot-log-line'));
       const replayBootBtn = document.getElementById('replay-boot-btn');
+
+      // Detect live hardware telemetry for Boot HUD
+      const populateBootHardware = () => {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const dpr = Math.round((window.devicePixelRatio || 1) * 10) / 10;
+        const hasGL2 = !!document.createElement('canvas').getContext('webgl2');
+        const glTag = hasGL2 ? 'WEBGL2' : 'CANVAS2D';
+        if (bootHwReadout) bootHwReadout.textContent = `${vw}×${vh} @${dpr}X · ${glTag}`;
+        if (bootLogHw) bootLogHw.textContent = `> DETECT // ${vw}x${vh} @${dpr}x · ${glTag} OK`;
+      };
 
       let bootRaf = null;
       let bootFinished = false;
@@ -3362,33 +3804,75 @@
         bootTimers = [];
       };
 
-      const finishBoot = (instant = false) => {
+      // Staged BIOS-like organic boot progress curve (gives every phase room to breathe)
+      const evalBootCurve = (t) => {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        const pts = [
+          [0.00, 0.00],
+          [0.24, 0.26],
+          [0.36, 0.31],
+          [0.66, 0.72],
+          [0.78, 0.79],
+          [1.00, 1.00]
+        ];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [t0, v0] = pts[i];
+          const [t1, v1] = pts[i + 1];
+          if (t >= t0 && t <= t1) {
+            const u = (t - t0) / (t1 - t0);
+            const smooth = u * u * (3 - 2 * u);
+            return v0 + (v1 - v0) * smooth;
+          }
+        }
+        return 1;
+      };
+
+      const finishBoot = (instant = false, skipped = false) => {
         if (bootFinished) return;
         bootFinished = true;
         clearBootTimers();
 
         if (instant) {
           bootScreen.classList.add('is-opening', 'is-done');
+          bootScreen.classList.remove('is-flash', 'is-closing', 'is-impact');
           document.body.classList.remove('is-booting');
           runTaglineScramble();
           return;
         }
 
         bootPercent.textContent = '100%';
+        if (bootGhostNum) bootGhostNum.textContent = '100';
         bootBarFill.style.transform = 'scaleX(1)';
-        bootScreen.classList.add('is-opening');
+        if (bootStatusCorner) bootStatusCorner.textContent = 'STATE // ACCESS GRANTED';
+        bootLogLines.forEach((line, idx) => {
+          line.classList.add('is-active');
+          line.classList.toggle('is-latest', idx === bootLogLines.length - 1);
+        });
+
+        // Stage 1: Laser center seam flash + ACCESS GRANTED stamp
+        bootScreen.classList.remove('is-closing', 'is-impact');
+        bootScreen.classList.add('is-flash');
+
+        const holdMs = skipped ? 140 : 540;
+
+        // Stage 2: Split shutters apart smoothly
+        bootTimers.push(setTimeout(() => {
+          bootScreen.classList.add('is-opening');
+        }, holdMs));
 
         bootTimers.push(setTimeout(() => {
           runTaglineScramble();
-        }, 220));
+        }, holdMs + 220));
 
         bootTimers.push(setTimeout(() => {
           bootScreen.classList.add('is-done');
+          bootScreen.classList.remove('is-flash');
           document.body.classList.remove('is-booting');
-        }, 760));
+        }, holdMs + 780));
       };
 
-      const startBootSequence = () => {
+      const startBootSequence = ({ fromReplay = false } = {}) => {
         if (!bootScreen) return;
         if (reducedMotion) {
           bootFinished = false;
@@ -3397,66 +3881,97 @@
         }
 
         clearBootTimers();
+        populateBootHardware();
         bootFinished = false;
         document.body.classList.add('is-booting');
-        bootScreen.classList.remove('is-opening', 'is-done');
         bootPercent.textContent = '00%';
+        if (bootGhostNum) bootGhostNum.textContent = '00';
+        if (bootStatusCorner) bootStatusCorner.textContent = 'T+0.00s · BOOTING';
         bootBarFill.style.transform = 'scaleX(0)';
         bootLogLines.forEach((line) => line.classList.remove('is-active', 'is-latest'));
 
-        const DURATION = 1280;
-        const startTime = performance.now();
-        let lastStage = -1;
+        const beginProgress = () => {
+          bootScreen.classList.remove('is-closing', 'is-opening', 'is-done', 'is-flash');
+          const DURATION = 2850;
+          const startTime = performance.now();
+          let lastStage = -1;
 
-        const tick = (now) => {
-          if (bootFinished) return;
-          const elapsed = now - startTime;
-          const t = Math.min(1, elapsed / DURATION);
-          // Smooth fast-start ease-out progress
-          const eased = 1 - Math.pow(1 - t, 3);
-          const pct = Math.min(100, Math.floor(eased * 100));
+          const tick = (now) => {
+            if (bootFinished) return;
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / DURATION);
+            const eased = evalBootCurve(t);
+            const pct = Math.min(100, Math.floor(eased * 100));
+            const pctStr = String(pct).padStart(2, '0');
 
-          bootPercent.textContent = `${String(pct).padStart(2, '0')}%`;
-          bootBarFill.style.transform = `scaleX(${eased.toFixed(4)})`;
+            bootPercent.textContent = `${pctStr}%`;
+            if (bootGhostNum) bootGhostNum.textContent = pctStr;
+            if (bootStatusCorner) {
+              bootStatusCorner.textContent = `T+${(elapsed / 1000).toFixed(2)}s · BOOTING`;
+            }
+            bootBarFill.style.transform = `scaleX(${eased.toFixed(4)})`;
 
-          const stage = Math.min(
-            bootLogLines.length - 1,
-            Math.floor(eased * bootLogLines.length)
-          );
-          if (stage !== lastStage) {
-            lastStage = stage;
-            bootLogLines.forEach((line, idx) => {
-              line.classList.toggle('is-active', idx <= stage);
-              line.classList.toggle('is-latest', idx === stage);
-            });
-          }
+            const stage = Math.min(
+              bootLogLines.length - 1,
+              Math.floor(t * bootLogLines.length)
+            );
+            if (stage !== lastStage) {
+              lastStage = stage;
+              bootLogLines.forEach((line, idx) => {
+                line.classList.toggle('is-active', idx <= stage);
+                line.classList.toggle('is-latest', idx === stage);
+              });
+            }
 
-          if (t < 1) {
-            bootRaf = requestAnimationFrame(tick);
-          } else {
-            bootTimers.push(setTimeout(() => finishBoot(false), 160));
-          }
+            if (t < 1) {
+              bootRaf = requestAnimationFrame(tick);
+            } else {
+              bootTimers.push(setTimeout(() => finishBoot(false, false), 140));
+            }
+          };
+
+          bootRaf = requestAnimationFrame(tick);
         };
 
-        bootRaf = requestAnimationFrame(tick);
+        if (fromReplay) {
+          // Stage 1: Mechanical shutter-slam close with edge stencils
+          bootScreen.classList.remove('is-done', 'is-flash', 'is-impact');
+          bootScreen.classList.add('is-opening', 'is-closing');
+          void bootScreen.offsetWidth;
+          requestAnimationFrame(() => {
+            bootScreen.classList.remove('is-opening');
+          });
+          // Stage 2: Impact lock flash + micro hydraulic jolt + REBOOTING KERNEL stamp
+          bootTimers.push(setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            bootScreen.classList.add('is-impact');
+          }, 560));
+          // Stage 3: Transition cleanly into full 00% -> 100% cold boot
+          bootTimers.push(setTimeout(() => {
+            bootScreen.classList.remove('is-impact');
+            beginProgress();
+          }, 1020));
+        } else {
+          bootScreen.classList.remove('is-opening', 'is-done', 'is-flash', 'is-closing', 'is-impact');
+          beginProgress();
+        }
       };
 
       if (bootScreen) {
-        bootScreen.addEventListener('click', () => finishBoot(false));
+        bootScreen.addEventListener('click', () => finishBoot(false, true));
         window.addEventListener('keydown', (e) => {
           if (!document.body.classList.contains('is-booting')) return;
           if (e.metaKey || e.ctrlKey || e.altKey) return;
-          finishBoot(false);
+          finishBoot(false, true);
         });
-        startBootSequence();
+        startBootSequence({ fromReplay: false });
       } else {
         setTimeout(runTaglineScramble, 260);
       }
 
       if (replayBootBtn) {
         replayBootBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          startBootSequence();
+          startBootSequence({ fromReplay: true });
         });
       }
 
@@ -4531,8 +5046,7 @@
           return;
         }
         if (cmd === 'boot' || cmd === 'reboot') {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          startBootSequence();
+          startBootSequence({ fromReplay: true });
           return;
         }
         if (cmd.startsWith('sudo')) {
@@ -4608,8 +5122,7 @@
           });
         }},
         { label: 'Replay Boot Sequence', sub: 'Action', keys: 'boot intro splash 起動', run: () => {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          startBootSequence();
+          startBootSequence({ fromReplay: true });
         }},
         { label: 'Focus Mini Terminal', sub: 'Dev Tool', keys: 'terminal zsh shell cli', run: () => {
           document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
