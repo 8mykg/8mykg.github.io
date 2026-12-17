@@ -2196,6 +2196,271 @@
       transition: opacity 0.26s ease, transform 0.34s var(--ease-out-expo);
     }
 
+    /* ========================================
+       4-ACT KINETIC MOTION-GRAPHICS INTRO
+    ======================================== */
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .intro-stage {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .intro-act {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ACT 01: Crosshair Forge + Emblem Ignition */
+    .intro-cross-h,
+    .intro-cross-v {
+      position: absolute;
+      background: var(--border-strong);
+      opacity: 0;
+      transition: transform 0.55s var(--ease-out-expo), opacity 0.35s ease;
+    }
+
+    .intro-cross-h {
+      width: 100%;
+      height: 1px;
+      transform: scaleX(0);
+    }
+
+    .intro-cross-v {
+      width: 1px;
+      height: 100%;
+      transform: scaleY(0);
+    }
+
+    .intro-act-1 .boot-emblem-orbit {
+      transform: scale(0.45) rotate(-45deg);
+      opacity: 0;
+      transition: transform 0.62s var(--ease-out-expo), opacity 0.35s ease;
+    }
+
+    .intro-shockwave {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text);
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    .boot-screen.act-1 .intro-act-1 {
+      opacity: 1;
+    }
+
+    .boot-screen.act-1 .intro-cross-h {
+      opacity: 0.7;
+      transform: scaleX(1);
+    }
+
+    .boot-screen.act-1 .intro-cross-v {
+      opacity: 0.7;
+      transform: scaleY(1);
+    }
+
+    .boot-screen.act-1 .intro-act-1 .boot-emblem-orbit {
+      opacity: 1;
+      transform: scale(1.12) rotate(0deg);
+    }
+
+    .boot-screen.act-1 .intro-shockwave {
+      animation: intro-ring-boom 0.72s var(--ease-out-expo) 0.14s forwards;
+    }
+
+    @keyframes intro-ring-boom {
+      0% { opacity: 0.9; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(4.8); }
+    }
+
+    /* ACT 02: Full-Width Inverted Kinetic Manifesto Band */
+    .intro-act-2 {
+      overflow: hidden;
+    }
+
+    .intro-band {
+      width: 100%;
+      padding: clamp(2.2rem, 6vh, 4rem) 1.5rem;
+      background: var(--inv-bg);
+      color: var(--inv-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.65rem;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.42s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .intro-band-word {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3rem, 11vw, 8.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      transform: translateY(38px);
+      opacity: 0;
+      transition: transform 0.48s var(--ease-out-expo) 0.14s, opacity 0.3s ease 0.14s;
+    }
+
+    .intro-band-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(0.74rem, 1.8vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: transform 0.44s var(--ease-out-expo) 0.22s, opacity 0.3s ease 0.22s;
+    }
+
+    .boot-screen.act-2 .intro-act-2 {
+      opacity: 1;
+    }
+
+    .boot-screen.act-2 .intro-band {
+      transform: scaleX(1);
+    }
+
+    .boot-screen.act-2 .intro-band-word,
+    .boot-screen.act-2 .intro-band-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .boot-screen.act-3 .intro-act-2 {
+      opacity: 1;
+    }
+
+    .boot-screen.act-3 .intro-band {
+      transform-origin: right center;
+      transform: scaleX(0);
+      transition: transform 0.34s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    /* ACT 03: Monumental Editorial Signature Lock-Up */
+    .intro-act-3 {
+      gap: 1.05rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .intro-sig-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.35s ease 0.12s, transform 0.45s var(--ease-out-expo) 0.12s;
+    }
+
+    .intro-sig-title {
+      font-family: var(--font-sans);
+      font-weight: 900;
+      font-size: clamp(3.4rem, 12vw, 8.2rem);
+      line-height: 1;
+      letter-spacing: 0.32em;
+      opacity: 0;
+      filter: blur(10px);
+      transform: scale(1.12);
+      transition:
+        opacity 0.45s ease 0.08s,
+        letter-spacing 0.72s var(--ease-out-expo) 0.08s,
+        filter 0.55s ease 0.08s,
+        transform 0.72s var(--ease-out-expo) 0.08s;
+    }
+
+    .intro-sig-rule {
+      width: min(360px, 68vw);
+      height: 1px;
+      background: var(--text);
+      transform: scaleX(0);
+      transition: transform 0.58s var(--ease-out-expo) 0.18s;
+    }
+
+    .intro-sig-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease 0.26s, transform 0.45s var(--ease-out-expo) 0.26s;
+    }
+
+    .boot-screen.act-3 .intro-act-3 {
+      opacity: 1;
+    }
+
+    .boot-screen.act-3 .intro-sig-eyebrow,
+    .boot-screen.act-3 .intro-sig-meta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .boot-screen.act-3 .intro-sig-title {
+      opacity: 1;
+      letter-spacing: -0.04em;
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    .boot-screen.act-3 .intro-sig-rule {
+      transform: scaleX(1);
+    }
+
+    .boot-screen.is-opening #intro-canvas,
+    .boot-screen.is-opening .intro-stage,
+    .boot-screen.is-opening .boot-skip-bar,
+    .boot-screen.is-closing #intro-canvas,
+    .boot-screen.is-closing .intro-stage,
+    .boot-screen.is-closing .boot-skip-bar {
+      opacity: 0;
+    }
+
+    .boot-skip-bar {
+      position: absolute;
+      bottom: 1.55rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
     .boot-screen.is-opening .boot-core {
       opacity: 0;
       transform: scale(0.94);
@@ -2744,8 +3009,8 @@
 </head>
 
 <body id="top" class="is-booting">
-  <!-- Cinematic Boot Screen v2 -->
-  <div class="boot-screen" id="boot-screen" role="dialog" aria-label="起動画面">
+  <!-- 4-Act Kinetic Title Sequence Intro -->
+  <div class="boot-screen" id="boot-screen" role="dialog" aria-label="オープニング演出">
     <div class="boot-shutter boot-shutter-top" aria-hidden="true">
       <div class="boot-shutter-edge">
         <span>// SYSTEM SHUTDOWN</span>
@@ -2756,45 +3021,51 @@
     <div class="boot-shutter boot-shutter-bottom" aria-hidden="true">
       <div class="boot-shutter-edge">
         <span>FLUSH // BUFFER</span>
-        <span>▲ PREPARING COLD BOOT ▲</span>
+        <span>▲ REWINDING TITLE SEQUENCE ▲</span>
         <span>TUMAYOUZI_DEV</span>
       </div>
     </div>
-    <div class="boot-reboot-banner" aria-hidden="true">● REBOOTING KERNEL...</div>
+    <div class="boot-reboot-banner" aria-hidden="true">● REWINDING SCENE...</div>
     <div class="boot-grid-bg" aria-hidden="true"></div>
-    <div class="boot-scanbeam" aria-hidden="true"></div>
-    <div class="boot-ghost-num" id="boot-ghost-num" aria-hidden="true">00</div>
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
     <div class="boot-seam" aria-hidden="true"></div>
 
-    <div class="boot-corner boot-c-tl" aria-hidden="true">SYS // MONOLITH OS 2.6</div>
-    <div class="boot-corner boot-c-tr" id="boot-hw-readout" aria-hidden="true">GPU // PROBING...</div>
-    <div class="boot-corner boot-c-bl" aria-hidden="true">NODE // TOKYO · JST</div>
-    <div class="boot-corner boot-c-br" id="boot-status-corner" aria-hidden="true">STATE // BOOTING</div>
+    <div class="boot-corner boot-c-tl" aria-hidden="true">TUMAYOUZI_DEV // 2026</div>
+    <div class="boot-corner boot-c-tr" id="boot-hw-readout" aria-hidden="true">WEBGL2 READY</div>
+    <div class="boot-corner boot-c-bl" aria-hidden="true">TOKYO · JST</div>
+    <div class="boot-corner boot-c-br" id="boot-status-corner" aria-hidden="true">01 / IGNITE</div>
 
-    <div class="boot-core">
-      <div class="boot-emblem-orbit">
-        <div class="boot-emblem">
-          <img src="makebead-256x256.png" alt="">
+    <div class="intro-stage">
+      <!-- ACT 01: Crosshair Forge & Pixel Emblem Ignition -->
+      <div class="intro-act intro-act-1">
+        <span class="intro-cross-h" aria-hidden="true"></span>
+        <span class="intro-cross-v" aria-hidden="true"></span>
+        <span class="intro-shockwave" aria-hidden="true"></span>
+        <div class="boot-emblem-orbit">
+          <div class="boot-emblem">
+            <img src="makebead-256x256.png" alt="">
+          </div>
         </div>
       </div>
-      <div class="boot-header">
-        <span class="boot-id">TUMAYOUZI_DEV // BOOT</span>
-        <span class="boot-percent" id="boot-percent">00%</span>
+
+      <!-- ACT 02: Inverted Kinetic Manifesto Band -->
+      <div class="intro-act intro-act-2">
+        <div class="intro-band">
+          <div class="intro-band-word">PURE CODE</div>
+          <div class="intro-band-sub">WEB · CREATIVE CODE · INDIE SNS</div>
+        </div>
       </div>
-      <div class="boot-bar-track">
-        <div class="boot-bar-fill" id="boot-bar-fill"></div>
+
+      <!-- ACT 03: Monumental Editorial Signature Lock-Up -->
+      <div class="intro-act intro-act-3">
+        <div class="intro-sig-eyebrow">CREATIVE WEB DEVELOPER</div>
+        <div class="intro-sig-title">つまよーじ</div>
+        <div class="intro-sig-rule" aria-hidden="true"></div>
+        <div class="intro-sig-meta" id="intro-sig-meta">TUMAYOUZI_DEV // VERCEL × SUPABASE</div>
       </div>
-      <div class="boot-logs" id="boot-logs">
-        <div class="boot-log-line">&gt; INIT // MONOLITH KERNEL v2.6</div>
-        <div class="boot-log-line" id="boot-log-hw">&gt; DETECT // VIEWPORT &amp; WEBGL2...</div>
-        <div class="boot-log-line">&gt; MOUNT // VERCEL EDGE + SUPABASE DB</div>
-        <div class="boot-log-line">&gt; LINK // ORIGO + 6 SNS GATEKEEPER NODES</div>
-        <div class="boot-log-line">&gt; VERIFY // PURE CODE IDENTITY ... OK</div>
-        <div class="boot-log-line">&gt; READY // LAUNCHING TUMAYOUZI_DEV</div>
-      </div>
-      <div class="boot-granted">● ACCESS GRANTED // TUMAYOUZI_DEV</div>
-      <div class="boot-skip">CLICK OR PRESS ANY KEY TO SKIP</div>
     </div>
+
+    <div class="boot-skip-bar">CLICK OR PRESS ANY KEY TO SKIP</div>
   </div>
 
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -3289,7 +3560,7 @@
         <span>&copy; Copyright 2026 tumayouzi_Dev. All rights reserved.</span>
         <span class="kbd-hint"><kbd>D</kbd> invert · <kbd>⌘K</kbd> commands</span>
         <div class="footer-actions">
-          <button type="button" class="replay-boot-btn" id="replay-boot-btn">REPLAY BOOT ↻</button>
+          <button type="button" class="replay-boot-btn" id="replay-boot-btn">REPLAY INTRO ↻</button>
           <a href="#top" class="back-top">BACK TO TOP ↑</a>
         </div>
       </div>
@@ -3774,16 +4045,13 @@
       };
 
       const bootScreen = document.getElementById('boot-screen');
-      const bootPercent = document.getElementById('boot-percent');
-      const bootGhostNum = document.getElementById('boot-ghost-num');
-      const bootBarFill = document.getElementById('boot-bar-fill');
+      const introCanvas = document.getElementById('intro-canvas');
       const bootHwReadout = document.getElementById('boot-hw-readout');
       const bootStatusCorner = document.getElementById('boot-status-corner');
-      const bootLogHw = document.getElementById('boot-log-hw');
-      const bootLogLines = Array.from(document.querySelectorAll('#boot-logs .boot-log-line'));
+      const introSigMeta = document.getElementById('intro-sig-meta');
       const replayBootBtn = document.getElementById('replay-boot-btn');
 
-      // Detect live hardware telemetry for Boot HUD
+      // Detect live hardware telemetry for Intro HUD
       const populateBootHardware = () => {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
@@ -3791,12 +4059,13 @@
         const hasGL2 = !!document.createElement('canvas').getContext('webgl2');
         const glTag = hasGL2 ? 'WEBGL2' : 'CANVAS2D';
         if (bootHwReadout) bootHwReadout.textContent = `${vw}×${vh} @${dpr}X · ${glTag}`;
-        if (bootLogHw) bootLogHw.textContent = `> DETECT // ${vw}x${vh} @${dpr}x · ${glTag} OK`;
+        if (introSigMeta) introSigMeta.textContent = `TUMAYOUZI_DEV // ${glTag} · VERCEL × SUPABASE`;
       };
 
       let bootRaf = null;
       let bootFinished = false;
       let bootTimers = [];
+      let introAct = 0;
 
       const clearBootTimers = () => {
         cancelAnimationFrame(bootRaf);
@@ -3804,72 +4073,132 @@
         bootTimers = [];
       };
 
-      // Staged BIOS-like organic boot progress curve (gives every phase room to breathe)
-      const evalBootCurve = (t) => {
-        if (t <= 0) return 0;
-        if (t >= 1) return 1;
-        const pts = [
-          [0.00, 0.00],
-          [0.24, 0.26],
-          [0.36, 0.31],
-          [0.66, 0.72],
-          [0.78, 0.79],
-          [1.00, 1.00]
-        ];
-        for (let i = 0; i < pts.length - 1; i++) {
-          const [t0, v0] = pts[i];
-          const [t1, v1] = pts[i + 1];
-          if (t >= t0 && t <= t1) {
-            const u = (t - t0) / (t1 - t0);
-            const smooth = u * u * (3 - 2 * u);
-            return v0 + (v1 - v0) * smooth;
+      // Real-time generative motion-graphics canvas backing all 3 Acts
+      const startIntroCanvas = () => {
+        if (!introCanvas) return;
+        const ictx = introCanvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let iw = window.innerWidth;
+        let ih = window.innerHeight;
+        introCanvas.width = Math.floor(iw * dpr);
+        introCanvas.height = Math.floor(ih * dpr);
+        ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const shardCount = 72;
+        const shards = Array.from({ length: shardCount }, (_, i) => {
+          const angle = (i / shardCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+          const maxR = Math.hypot(iw, ih) * (0.48 + Math.random() * 0.2);
+          return {
+            angle,
+            maxR,
+            speed: 0.85 + Math.random() * 0.55,
+            len: 16 + Math.random() * 34
+          };
+        });
+
+        const startTs = performance.now();
+
+        const drawIntro = (now) => {
+          if (bootFinished) {
+            ictx.clearRect(0, 0, iw, ih);
+            return;
           }
-        }
-        return 1;
+          const t = (now - startTs) * 0.001;
+          ictx.clearRect(0, 0, iw, ih);
+
+          const isLight = getCurrentTheme() === 'light';
+          const rgb = isLight ? '0, 0, 0' : '255, 255, 255';
+          const cx = iw * 0.5;
+          const cy = ih * 0.5;
+
+          if (introAct === 1) {
+            // ACT 01: High-speed converging vector shards assembling center emblem
+            const p = Math.min(1, t / 0.72);
+            const ease = 1 - Math.pow(1 - p, 3);
+            ictx.lineCap = 'round';
+            for (let i = 0; i < shards.length; i++) {
+              const s = shards[i];
+              const r = Math.max(26, s.maxR * (1 - ease * s.speed * 0.92));
+              const cosA = Math.cos(s.angle);
+              const sinA = Math.sin(s.angle);
+              const tail = s.len * (1.2 - ease * 0.65);
+              ictx.strokeStyle = `rgba(${rgb}, ${(0.18 + ease * 0.55).toFixed(2)})`;
+              ictx.lineWidth = 1.2;
+              ictx.beginPath();
+              ictx.moveTo(cx + cosA * r, cy + sinA * r);
+              ictx.lineTo(cx + cosA * (r + tail), cy + sinA * (r + tail));
+              ictx.stroke();
+            }
+          } else if (introAct === 2) {
+            // ACT 02: Expanding concentric geometric shockwave rings behind inverted band
+            const p = Math.max(0, (t - 0.75) / 0.82);
+            for (let k = 0; k < 4; k++) {
+              const rp = Math.max(0, p - k * 0.14);
+              if (rp <= 0) continue;
+              const radius = 50 + rp * Math.max(iw, ih) * 0.55;
+              const alpha = Math.max(0, 0.36 * (1 - rp));
+              ictx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+              ictx.lineWidth = k === 0 ? 1.5 : 1;
+              ictx.beginPath();
+              ictx.arc(cx, cy, radius, 0, Math.PI * 2);
+              ictx.stroke();
+            }
+          } else if (introAct === 3) {
+            // ACT 03: Architectural rotating radial aperture rays framing signature lock-up
+            const p = Math.min(1, Math.max(0, (t - 1.58) / 0.85));
+            const rayCount = 24;
+            const innerR = Math.min(iw, ih) * (0.24 + p * 0.08);
+            const outerR = Math.hypot(iw, ih) * 0.65;
+            ictx.lineWidth = 1;
+            for (let i = 0; i < rayCount; i++) {
+              const a = (i / rayCount) * Math.PI * 2 + p * 0.18;
+              ictx.strokeStyle = `rgba(${rgb}, ${(0.07 + p * 0.1).toFixed(3)})`;
+              ictx.beginPath();
+              ictx.moveTo(cx + Math.cos(a) * innerR, cy + Math.sin(a) * innerR);
+              ictx.lineTo(cx + Math.cos(a) * outerR, cy + Math.sin(a) * outerR);
+              ictx.stroke();
+            }
+          }
+
+          bootRaf = requestAnimationFrame(drawIntro);
+        };
+
+        bootRaf = requestAnimationFrame(drawIntro);
       };
 
       const finishBoot = (instant = false, skipped = false) => {
         if (bootFinished) return;
         bootFinished = true;
+        introAct = 4;
         clearBootTimers();
 
         if (instant) {
           bootScreen.classList.add('is-opening', 'is-done');
-          bootScreen.classList.remove('is-flash', 'is-closing', 'is-impact');
+          bootScreen.classList.remove('is-flash', 'is-closing', 'is-impact', 'act-1', 'act-2', 'act-3');
           document.body.classList.remove('is-booting');
           runTaglineScramble();
           return;
         }
 
-        bootPercent.textContent = '100%';
-        if (bootGhostNum) bootGhostNum.textContent = '100';
-        bootBarFill.style.transform = 'scaleX(1)';
-        if (bootStatusCorner) bootStatusCorner.textContent = 'STATE // ACCESS GRANTED';
-        bootLogLines.forEach((line, idx) => {
-          line.classList.add('is-active');
-          line.classList.toggle('is-latest', idx === bootLogLines.length - 1);
-        });
-
-        // Stage 1: Laser center seam flash + ACCESS GRANTED stamp
+        if (bootStatusCorner) bootStatusCorner.textContent = '04 / UNVEIL';
         bootScreen.classList.remove('is-closing', 'is-impact');
         bootScreen.classList.add('is-flash');
 
-        const holdMs = skipped ? 140 : 540;
+        const holdMs = skipped ? 120 : 260;
 
-        // Stage 2: Split shutters apart smoothly
         bootTimers.push(setTimeout(() => {
           bootScreen.classList.add('is-opening');
         }, holdMs));
 
         bootTimers.push(setTimeout(() => {
           runTaglineScramble();
-        }, holdMs + 220));
+        }, holdMs + 200));
 
         bootTimers.push(setTimeout(() => {
           bootScreen.classList.add('is-done');
-          bootScreen.classList.remove('is-flash');
+          bootScreen.classList.remove('is-flash', 'act-1', 'act-2', 'act-3');
           document.body.classList.remove('is-booting');
-        }, holdMs + 780));
+        }, holdMs + 760));
       };
 
       const startBootSequence = ({ fromReplay = false } = {}) => {
@@ -3883,54 +4212,43 @@
         clearBootTimers();
         populateBootHardware();
         bootFinished = false;
+        introAct = 0;
         document.body.classList.add('is-booting');
-        bootPercent.textContent = '00%';
-        if (bootGhostNum) bootGhostNum.textContent = '00';
-        if (bootStatusCorner) bootStatusCorner.textContent = 'T+0.00s · BOOTING';
-        bootBarFill.style.transform = 'scaleX(0)';
-        bootLogLines.forEach((line) => line.classList.remove('is-active', 'is-latest'));
+        bootScreen.classList.remove('act-1', 'act-2', 'act-3', 'is-flash');
 
-        const beginProgress = () => {
-          bootScreen.classList.remove('is-closing', 'is-opening', 'is-done', 'is-flash');
-          const DURATION = 2850;
-          const startTime = performance.now();
-          let lastStage = -1;
+        const beginActs = () => {
+          bootScreen.classList.remove('is-closing', 'is-opening', 'is-done', 'is-flash', 'is-impact');
+          introAct = 1;
+          if (bootStatusCorner) bootStatusCorner.textContent = '01 / IGNITE';
+          startIntroCanvas();
 
-          const tick = (now) => {
+          // ACT 01: Crosshair Forge & Pixel Emblem Ignition
+          requestAnimationFrame(() => {
+            if (!bootFinished) bootScreen.classList.add('act-1');
+          });
+
+          // ACT 02: Inverted Kinetic Manifesto Band ("PURE CODE")
+          bootTimers.push(setTimeout(() => {
             if (bootFinished) return;
-            const elapsed = now - startTime;
-            const t = Math.min(1, elapsed / DURATION);
-            const eased = evalBootCurve(t);
-            const pct = Math.min(100, Math.floor(eased * 100));
-            const pctStr = String(pct).padStart(2, '0');
+            introAct = 2;
+            bootScreen.classList.remove('act-1');
+            bootScreen.classList.add('act-2');
+            if (bootStatusCorner) bootStatusCorner.textContent = '02 / IDENTITY';
+          }, 760));
 
-            bootPercent.textContent = `${pctStr}%`;
-            if (bootGhostNum) bootGhostNum.textContent = pctStr;
-            if (bootStatusCorner) {
-              bootStatusCorner.textContent = `T+${(elapsed / 1000).toFixed(2)}s · BOOTING`;
-            }
-            bootBarFill.style.transform = `scaleX(${eased.toFixed(4)})`;
+          // ACT 03: Monumental Editorial Signature Lock-Up ("つまよーじ")
+          bootTimers.push(setTimeout(() => {
+            if (bootFinished) return;
+            introAct = 3;
+            bootScreen.classList.remove('act-2');
+            bootScreen.classList.add('act-3');
+            if (bootStatusCorner) bootStatusCorner.textContent = '03 / LOCK-UP';
+          }, 1600));
 
-            const stage = Math.min(
-              bootLogLines.length - 1,
-              Math.floor(t * bootLogLines.length)
-            );
-            if (stage !== lastStage) {
-              lastStage = stage;
-              bootLogLines.forEach((line, idx) => {
-                line.classList.toggle('is-active', idx <= stage);
-                line.classList.toggle('is-latest', idx === stage);
-              });
-            }
-
-            if (t < 1) {
-              bootRaf = requestAnimationFrame(tick);
-            } else {
-              bootTimers.push(setTimeout(() => finishBoot(false, false), 140));
-            }
-          };
-
-          bootRaf = requestAnimationFrame(tick);
+          // ACT 04: Horizon Laser Slice & Dual Shutter Reveal
+          bootTimers.push(setTimeout(() => {
+            finishBoot(false, false);
+          }, 2560));
         };
 
         if (fromReplay) {
@@ -3941,19 +4259,18 @@
           requestAnimationFrame(() => {
             bootScreen.classList.remove('is-opening');
           });
-          // Stage 2: Impact lock flash + micro hydraulic jolt + REBOOTING KERNEL stamp
+          // Stage 2: Impact lock flash + micro hydraulic jolt + REWINDING SCENE stamp
           bootTimers.push(setTimeout(() => {
             window.scrollTo({ top: 0, behavior: 'instant' });
             bootScreen.classList.add('is-impact');
           }, 560));
-          // Stage 3: Transition cleanly into full 00% -> 100% cold boot
+          // Stage 3: Transition cleanly into 4-Act Kinetic Title Sequence
           bootTimers.push(setTimeout(() => {
             bootScreen.classList.remove('is-impact');
-            beginProgress();
-          }, 1020));
+            beginActs();
+          }, 980));
         } else {
-          bootScreen.classList.remove('is-opening', 'is-done', 'is-flash', 'is-closing', 'is-impact');
-          beginProgress();
+          beginActs();
         }
       };
 
@@ -5045,7 +5362,7 @@
           }
           return;
         }
-        if (cmd === 'boot' || cmd === 'reboot') {
+        if (cmd === 'boot' || cmd === 'reboot' || cmd === 'intro') {
           startBootSequence({ fromReplay: true });
           return;
         }
